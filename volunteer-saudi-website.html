@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف العمل التطوعي - وزارة التعليم | رؤية 2030</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="ملف العمل التطوعي الرسمي - وزارة التعليم السعودية - رؤية 2030">
+    <meta name="keywords" content="العمل التطوعي, وزارة التعليم, رؤية 2030, السعودية">
+    <meta name="author" content="muathtvtc501">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#e91e63">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+
+    <style>
+        /* ملف العمل التطوعي - التصميم الاحترافي بالألوان الوردية والبنفسجية
+         * Developer: muathtvtc501
+         * Date: 2025-09-03 20:11:27 UTC
+         * Version: 4.0.0 Pink & Purple Professional Edition
+         */
+
+        :root {
+            /* الألوان الجديدة - الوردي والبنفسجي */
+            --primary-pink: #e91e63;
+            --secondary-pink: #c2185b;
+            --light-pink: #fce4ec;
+            --primary-purple: #9c27b0;
+            --secondary-purple: #7b1fa2;
+            --light-purple: #f3e5f5;
+            --accent-green: #4caf50;
+            --light-green: #e8f5e8;
+            --gold: #ffd700;
+            --light-gold: #fff9e6;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #495057;
+            --text-dark: #212529;
+            --text-medium: #6c757d;
+            --shadow-light: 0 2px 10px rgba(233, 30, 99, 0.1);
+            --shadow-medium: 0 4px 20px rgba(233, 30, 99, 0.15);
+            --shadow-strong: 0 8px 30px rgba(233, 30, 99, 0.2);
+            
+            /* تدرجات احترافية جديدة */
+            --gradient-primary: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%);
+            --gradient-secondary: linear-gradient(135deg, #c2185b 0%, #7b1fa2 100%);
+            --gradient-accent: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffeb3b 100%);
+            
+            /* التباعد والحدود */
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-primary: 'Cairo', 'Tajawal', sans-serif;
+        }
+
+        /* الوضع المظلم */
+        [data-theme="dark"] {
+            --white: #1a1a1a;
+            --light-gray: #2d2d2d;
+            --medium-gray: #404040;
+            --text-dark: #ffffff;
+            --text-medium: #cccccc;
+            --shadow-light: 0 2px 10px rgba(255, 255, 255, 0.1);
+            --shadow-medium: 0 4px 20px rgba(255, 255, 255, 0.15);
+            --shadow-strong: 0 8px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* الإعدادات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* الهيدر الرسمي */
+        .main-header {
+            background: var(--white);
+            box-shadow: var(--shadow-medium);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-top {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.75rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .header-main {
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        /* شعار وزارة التعليم الجديد */
+        .ministry-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--white);
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            border: 2px solid var(--primary-pink);
+        }
+
+        .ministry-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .ministry-dots {
+            display: grid;
+            grid-template-columns: repeat(4, 6px);
+            gap: 2px;
+            margin-bottom: 8px;
+        }
+
+        .ministry-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #26a69a;
+        }
+
+        .ministry-text {
+            font-size: 12px;
+            color: #26a69a;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .ministry-english {
+            font-size: 9px;
+            color: #666;
+        }
+
+        /* شعار رؤية 2030 الجديد */
+        .vision-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--white);
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .vision-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .vision-text {
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .vision-2030 {
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+            margin: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .vision-crown {
+            width: 20px;
+            height: 15px;
+            background: radial-gradient(circle, #4CAF50, #2E7D32);
+            border-radius: 50% 50% 0 0;
+            position: relative;
+        }
+
+        .vision-crown::before {
+            content: '🌿';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+        }
+
+        .vision-arabic {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 1px;
+        }
+
+        .vision-english {
+            font-size: 8px;
+            color: #666;
+        }
+
+        .header-title {
+            flex: 2;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 900;
+            color: var(--primary-pink);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-medium);
+            font-weight: 600;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: var(--light-gray);
+            border: 2px solid var(--medium-gray);
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--gradient-primary);
+            border: none;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* التنقل الجانبي */
+        .sidebar {
+            position: fixed;
+            right: -350px;
+            top: 140px;
+            width: 350px;
+            height: calc(100vh - 140px);
+            background: var(--white);
+            box-shadow: var(--shadow-strong);
+            transition: var(--transition);
+            z-index: 999;
+            overflow-y: auto;
+            border-left: 1px solid var(--medium-gray);
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .sidebar-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-bottom: 1px solid var(--medium-gray);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-item:hover {
+            background: var(--light-pink);
+            color: var(--primary-pink);
+            padding-right: 2rem;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            margin-top: 140px;
+            padding: 2rem;
+            min-height: calc(100vh - 140px);
+            transition: var(--transition);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* قسم خطة العمل التطوعي بدلاً من الترحيب */
+        .volunteer-plan-section {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+            margin-bottom: 2rem;
+            border: 3px solid transparent;
+            background-image: var(--gradient-primary);
+            background-clip: border-box;
+        }
+
+        .plan-image-container {
+            background: var(--white);
+            margin: 3px;
+            border-radius: calc(var(--border-radius-lg) - 3px);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .plan-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .plan-image:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-strong);
+        }
+
+        /* فهرس محسن */
+        .index-section {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            margin: 2rem 0;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .index-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-pink);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .index-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .index-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+            background: var(--light-pink);
+        }
+
+        .index-icon {
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 1rem;
+        }
+
+        .index-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* المودال الاحترافي */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            max-width: 90vw;
+            max-height: 90vh;
+            width: 800px;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+            animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .modal-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .modal-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .modal-list li {
+            background: var(--light-gray);
+            margin-bottom: 0.75rem;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--primary-pink);
+            transition: var(--transition);
+        }
+
+        .modal-list li:hover {
+            background: var(--light-pink);
+            transform: translateX(5px);
+        }
+
+        .modal-list li strong {
+            color: var(--primary-pink);
+        }
+
+        /* التذييل */
+        .main-footer {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .footer-logo:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .logo-section {
+                order: 1;
+                flex: 0 0 auto;
+            }
+
+            .header-controls {
+                order: 2;
+                flex: 0 0 auto;
+            }
+
+            .header-title {
+                order: 3;
+                flex: 1 1 100%;
+                margin-top: 1rem;
+            }
+
+            .sidebar {
+                width: 100vw;
+                right: -100vw;
+                top: 180px;
+                height: calc(100vh - 180px);
+            }
+
+            .main-content {
+                margin-top: 180px;
+                padding: 1rem;
+            }
+
+            .modal-content {
+                width: 95vw;
+                max-height: 80vh;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+                max-height: 50vh;
+            }
+
+            .index-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .footer-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .ministry-logo, .vision-logo {
+                padding: 0.5rem;
+            }
+
+            .ministry-text {
+                font-size: 10px;
+            }
+
+            .ministry-english {
+                font-size: 8px;
+            }
+
+            .vision-text {
+                font-size: 12px;
+            }
+
+            .vision-2030 {
+                font-size: 16px;
+            }
+
+            .vision-arabic, .vision-english {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            .main-content {
+                padding: 0.5rem;
+            }
+
+            .volunteer-plan-section {
+                margin-bottom: 1rem;
+            }
+
+            .plan-image-container {
+                padding: 0.5rem;
+                min-height: 300px;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-subtitle {
+                font-size: 1rem;
+            }
+
+            .ministry-logo, .vision-logo {
+                padding: 0.4rem;
+            }
+
+            .ministry-dots {
+                grid-template-columns: repeat(3, 5px);
+                gap: 1px;
+            }
+
+            .ministry-dot {
+                width: 5px;
+                height: 5px;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        /* تحسينات إضافية */
+        .highlight {
+            background: linear-gradient(135deg, var(--light-pink), var(--light-purple));
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--primary-pink);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-primary);
+            margin: 2rem auto;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- الهيدر الرسمي -->
+    <header class="main-header">
+        <div class="header-top">
+            <div>وزارة التعليم - المملكة العربية السعودية | رؤية 2030</div>
+        </div>
+        
+        <div class="header-main">
+            <div class="header-container">
+                <div class="logo-section">
+                    <!-- شعار وزارة التعليم الجديد -->
+                    <div class="ministry-logo" title="وزارة التعليم">
+                        <div class="ministry-dots">
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                            <div class="ministry-dot"></div>
+                        </div>
+                        <div class="ministry-text">وزارة التعليم</div>
+                        <div class="ministry-english">Ministry of Education</div>
+                    </div>
+                    
+                    <!-- شعار رؤية 2030 الجديد -->
+                    <div class="vision-logo" title="رؤية 2030">
+                        <div class="vision-text">رؤية</div>
+                        <div class="vision-2030">
+                            2<div class="vision-crown"></div>30
+                        </div>
+                        <div class="vision-arabic">المملكة العربية السعودية</div>
+                        <div class="vision-english">KINGDOM OF SAUDI ARABIA</div>
+                    </div>
+                </div>
+                
+                <div class="header-title">
+                    <h1 class="main-title">ملف العمل التطوعي</h1>
+                    <p class="sub-title">وزارة التعليم - المملكة العربية السعودية</p>
+                </div>
+                
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" title="تبديل الوضع الليلي/النهاري">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle" title="فتح القائمة">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- الشريط الجانبي -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="sidebar-title">فهرس المحتويات</h3>
+            <p class="sidebar-subtitle">ملف العمل التطوعي الشامل</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#" class="nav-item" onclick="openModal('introduction')">
+                <i class="fas fa-play-circle"></i>
+                <span>المقدمة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openModal('vision')">
+                <i class="fas fa-eye"></i>
+                <span>الرؤية والرسالة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openModal('definition')">
+                <i class="fas fa-hands-helping"></i>
+                <span>تعريف العمل التطوعي</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openModal('goals')">
+                <i class="fas fa-bullseye"></i>
+                <span>الأهداف العامة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openModal('ethics')">
+                <i class="fas fa-balance-scale"></i>
+                <span>الميثاق الأخلاقي</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openModal('plan')">
+                <i class="fas fa-project-diagram"></i>
+                <span>الخطة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openModal('team')">
+                <i class="fas fa-users"></i>
+                <span>فريق التخطيط</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- قسم خطة العمل التطوعي (بدلاً من الترحيب) -->
+            <section class="volunteer-plan-section">
+                <div class="plan-image-container">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjhmOWZhIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2U5MWU2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPsiu2LfYqSDYp9mE2LnZhdmEINin2YTYqti32YjYudmKPC90ZXh0PgogIDx0ZXh0IHg9IjUwJSIgeT0iNjAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM2Yzc1N2QiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7Zi9mE2YHYtdmEINin2YTYr9ix2KfYs9mKINin2YTYo9mI2YQgMTQ0N9mH2YA8L3RleHQ+Cjwvc3ZnPg==" 
+                         alt="خطة العمل التطوعي" 
+                         class="plan-image"
+                         onclick="openModal('plan')"
+                         title="اضغط لعرض تفاصيل الخطة">
+                </div>
+            </section>
+
+            <!-- فهرس المحتويات -->
+            <section class="index-section">
+                <h3 class="index-title">فهرس المحتويات التفاعلي</h3>
+                <div class="index-grid">
+                    <div class="index-item" onclick="openModal('introduction')">
+                        <div class="index-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="index-text">المقدمة</div>
+                    </div>
+                    
+                    <div class="index-item" onclick="openModal('vision')">
+                        <div class="index-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="index-text">الرؤية والرسالة</div>
+                    </div>
+                    
+                    <div class="index-item" onclick="openModal('definition')">
+                        <div class="index-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="index-text">تعريف العمل التطوعي</div>
+                    </div>
+                    
+                    <div class="index-item" onclick="openModal('goals')">
+                        <div class="index-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="index-text">الأهداف العامة</div>
+                    </div>
+                    
+                    <div class="index-item" onclick="openModal('ethics')">
+                        <div class="index-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="index-text">الميثاق الأخلاقي</div>
+                    </div>
+                    
+                    <div class="index-item" onclick="openModal('plan')">
+                        <div class="index-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="index-text">الخطة</div>
+                    </div>
+                    
+                    <div class="index-item" onclick="openModal('team')">
+                        <div class="index-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="index-text">فريق التخطيط</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- المودال الاحترافي -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 class="modal-title" id="modalTitle">عنوان القسم</h3>
+                <p class="modal-subtitle" id="modalSubtitle">وصف مختصر للقسم</p>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- المحتوى سيتم إدراجه هنا بواسطة JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logos">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="footer-logo">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="footer-logo">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            
+            <p class="footer-text">
+                وزارة التعليم - المملكة العربية السعودية | رؤية 2030
+            </p>
+            
+            <div class="footer-info">
+                <div>© 2025 وزارة التعليم - جميع الحقوق محفوظة</div>
+                <div>تطوير: muathtvtc501</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ملف العمل التطوعي - JavaScript الاحترافي
+        // Developer: muathtvtc501
+        // Date: 2025-09-03 20:11:27 UTC
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🏛️ ═══════════════════════════════════════════════════════════');
+            console.log('🇸🇦 ملف العمل التطوعي - وزارة التعليم السعودية');
+            console.log('🌸 تصميم جديد بالألوان الوردية والبنفسجية');
+            console.log('🏗️ المطور: muathtvtc501');
+            console.log('📅 التاريخ والوقت: 2025-09-03 20:11:27 UTC');
+            console.log('🎯 رؤية المملكة العربية السعودية 2030');
+            console.log('📚 ملف شامل للعمل التطوعي التعليمي');
+            console.log('🏛️ ═══════════════════════════════════════════════════════════');
+            
+            initializeApp();
+        });
+
+        // تهيئة التطبيق
+        function initializeApp() {
+            setupEventListeners();
+            loadUserPreferences();
+        }
+
+        // إعداد مستمعات الأحداث
+        function setupEventListeners() {
+            // تبديل الوضع الليلي/النهاري
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // تبديل القائمة الجانبية
+            document.getElementById('menuToggle').addEventListener('click', toggleSidebar);
+            
+            // إغلاق المودال عند النقر خارجه
+            document.getElementById('modalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+            
+            // إغلاق القائمة عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                const sidebar = document.getElementById('sidebar');
+                const menuToggle = document.getElementById('menuToggle');
+                
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        }
+
+        // تبديل الوضع الليلي/النهاري
+        function toggleTheme() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            const themeIcon = document.querySelector('#themeToggle i');
+            
+            document.body.setAttribute('data-theme', newTheme);
+            themeIcon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            
+            localStorage.setItem('theme', newTheme);
+            
+            // تأثير بصري
+            document.body.style.transition = 'all 0.3s ease';
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 300);
+        }
+
+        // تبديل القائمة الجانبية
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const menuIcon = document.querySelector('#menuToggle i');
+            
+            sidebar.classList.toggle('active');
+            menuIcon.className = sidebar.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        }
+
+        // فتح المودال
+        function openModal(section) {
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const body = document.getElementById('modalBody');
+            
+            const content = getModalContent(section);
+            
+            title.textContent = content.title;
+            subtitle.textContent = content.subtitle;
+            body.innerHTML = content.body;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // إغلاق القائمة الجانبية
+            document.getElementById('sidebar').classList.remove('active');
+            document.querySelector('#menuToggle i').className = 'fas fa-bars';
+        }
+
+        // إغلاق المودال
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // محتوى المودال
+        function getModalContent(section) {
+            const contents = {
+                introduction: {
+                    title: 'المقدمة',
+                    subtitle: 'أساسيات العمل التطوعي في التعليم',
+                    body: `
+                        <div class="modal-text">
+                            <p>يعد العمل التطوعي أحد الدعائم الأساسية في بناء المجتمع، الذي يرتبط ارتباطا وثيقا بكل معاني الخير، كما يعد من النشاطات الاجتماعية التي نشأت وتطورت مع المجتمعات، ولقد زاد الاهتمام اليوم بالعمل التطوعي وأصبح يتخذ مجالات حيوية لنشاطات ثقافية واجتماعية واقتصادية في غاية الأهمية.</p>
+                            
+                            <p>والعمل التطوعي رسالة اجتماعية هدفها المشاركة في البناء والتنمية وتقوية دعائم المجتمع، جليلة للمدرسة والمجتمع إلى جنب مع جهود الدولة، حيث أن الطالب المتطوع يقدم جهودا جنبا المحلي.</p>
+                            
+                            <p>وقد تجلت أهمية العمل التطوعي بشكل واضح في <span class="highlight">رؤية المملكة العربية السعودية ٢٠٣٠</span> المتمثلة في تمكين المسؤولية الاجتماعية ورفع مستوى تحمل المواطن للمسؤولية بتشجيع العمل التطوعي حيث أن من ضمن مستهدفات الرؤية تطوير مجال العمل التطوعي بزيادة عدد المتطوعين من 11 ألفاً فقط إلى <span class="highlight">مليون متطوع قبل نهاية عام ٢٠٣٠</span> ورفع نسبة الأثر للمبادرات التطوعية من ٪٧ إلى أكثر من <span class="highlight">٣٣٪</span>.</p>
+                            
+                            <p>وقد أصدرت وزارة التعليم دليلاً يوضح تنظيم سياسات وأسس وآليات العمل التطوعي لطالب المسارات في المرحلة الثانوية، ودعم مشاركتهم في تقديم <span class="highlight">٤٠ ساعة تطوعية كأحد متطلبات التخرج</span>، كما يوضح مفهوم العمل التطوعي وأهميته وحقوق وواجبات الطالب المتطوع، ومجالات العمل التطوعي للمرحلة الثانوية، وشرح آلية بناء الفرق التطوعية، وشرح آلية مشاركة الطالب في العمل التطوعي، وشرح آلية تقييم واحتساب الساعات التطوعية، وشرح آلية الشراكات المجتمعية وتفعيلها، وكذلك تحديد مستويات الاشراف على العمل التطوعي.</p>
+                        </div>
+                    `
+                },
+                
+                vision: {
+                    title: 'الرؤية والرسالة',
+                    subtitle: 'توجهاتنا الاستراتيجية في العمل التطوعي',
+                    body: `
+                        <div class="modal-text">
+                            <h4 style="color: var(--primary-pink); font-size: 1.5rem; margin-bottom: 1rem;">الرؤية</h4>
+                            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 2rem; border-right: 4px solid var(--primary-pink);">
+                                <p style="font-size: 1.2rem; font-weight: 600; color: var(--primary-pink);">
+                                    إيجاد مجتمع مبادر في العمل التطوعي، وتحقيق الريادة التطوعية لمدرسة عرقة آل سليمان تضامناً مع رؤية المملكة العربية السعودية وإيمانها بأهمية العمل التطوعي ودوره في بناء المستقبل.
+                                </p>
+                            </div>
+                            
+                            <h4 style="color: var(--primary-purple); font-size: 1.5rem; margin-bottom: 1rem;">الرسالة</h4>
+                            <div style="background: var(--light-purple); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 2rem; border-right: 4px solid var(--primary-purple);">
+                                <p style="font-size: 1.2rem; font-weight: 600; color: var(--primary-purple);">
+                                    تعزيز ثقافة العمل التطوعي في المجتمع التعليمي وتمكين الطلاب من المشاركة الفعالة في خدمة المجتمع، من خلال برامج تطوعية هادفة تساهم في تحقيق أهداف رؤية المملكة 2030 وبناء جيل واعٍ ومسؤول.
+                                </p>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <h4 style="color: var(--primary-pink); font-size: 1.3rem; margin-bottom: 1rem;">القيم الأساسية</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+                                <span class="badge">الانتماء الوطني</span>
+                                <span class="badge">المسؤولية الاجتماعية</span>
+                                <span class="badge">العمل الجماعي</span>
+                                <span class="badge">الإبداع والابتكار</span>
+                                <span class="badge">الشفافية</span>
+                                <span class="badge">الجودة والإتقان</span>
+                                <span class="badge">التطوير المستمر</span>
+                                <span class="badge">الشراكة المجتمعية</span>
+                            </div>
+                        </div>
+                    `
+                },
+                
+                definition: {
+                    title: 'تعريف العمل التطوعي',
+                    subtitle: 'مفهوم شامل للعمل التطوعي التعليمي',
+                    body: `
+                        <div class="modal-text">
+                            <div style="background: var(--light-gold); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center; border: 2px solid var(--gold);">
+                                <h4 style="color: var(--text-dark); font-size: 1.4rem; margin-bottom: 1rem;">التعريف الشامل</h4>
+                                <p style="font-size: 1.2rem; font-weight: 600; line-height: 1.8;">
+                                    تقديم المساعدة والعون والجهد من أجل العمل على تحقيق الخير في المجتمع عموماً ولأفراده خصوصاً، وقد أطلق عليه مسمى عمل تطوعي لأن الإنسان يقوم به طواعية دون إجبار من الآخرين على فعله، فهو إرادة حرة.
+                                </p>
+                            </div>
+                            
+                            <h4 style="color: var(--primary-pink); font-size: 1.3rem; margin-bottom: 1rem;">خصائص العمل التطوعي</h4>
+                            <ul class="modal-list">
+                                <li><strong>الطواعية:</strong> يتم بالإرادة الحرة دون إجبار أو إكراه</li>
+                                <li><strong>اللامقابل:</strong> دون انتظار عائد مادي أو مكافأة مالية</li>
+                                <li><strong>الهادفية:</strong> يسعى لتحقيق أهداف نبيلة لخدمة المجتمع</li>
+                                <li><strong>المنظم:</strong> وفق خطط وبرامج واضحة ومدروسة</li>
+                                <li><strong>المسؤولية:</strong> تحمل المسؤولية الكاملة تجاه العمل المكلف به</li>
+                            </ul>
+                            
+                            <h4 style="color: var(--primary-purple); font-size: 1.3rem; margin-bottom: 1rem; margin-top: 2rem;">مجالات العمل التطوعي التعليمي</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                                <div style="background: var(--light-gray); padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                                    <i class="fas fa-book" style="font-size: 2rem; color: var(--primary-pink); margin-bottom: 0.5rem;"></i>
+                                    <p style="font-weight: 600;">التعليم والتدريب</p>
+                                </div>
+                                <div style="background: var(--light-gray); padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                                    <i class="fas fa-hands-helping" style="font-size: 2rem; color: var(--primary-purple); margin-bottom: 0.5rem;"></i>
+                                    <p style="font-weight: 600;">الخدمات الاجتماعية</p>
+                                </div>
+                                <div style="background: var(--light-gray); padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                                    <i class="fas fa-leaf" style="font-size: 2rem; color: var(--accent-green); margin-bottom: 0.5rem;"></i>
+                                    <p style="font-weight: 600;">البيئة والاستدامة</p>
+                                </div>
+                                <div style="background: var(--light-gray); padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                                    <i class="fas fa-palette" style="font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem;"></i>
+                                    <p style="font-weight: 600;">الثقافة والفنون</p>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                
+                goals: {
+                    title: 'الأهداف العامة',
+                    subtitle: 'أهداف استراتيجية شاملة للعمل التطوعي التعليمي',
+                    body: `
+                        <div class="modal-text">
+                            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;">
+                                <h4 style="color: var(--primary-pink); font-size: 1.4rem;">الأهداف الاستراتيجية للعمل التطوعي</h4>
+                            </div>
+                            
+                            <ul class="modal-list">
+                                <li><strong>تعزيز الالتزام بالقيم والأخلاق</strong> بناء على المبادئ الإسلامية والمواطنة المسؤولة.</li>
+                                
+                                <li><strong>تعزيز قيم الانتماء الوطني</strong> والعمل الإنساني، والمسؤولية الاجتماعية لدى الطالب.</li>
+                                
+                                <li><strong>تعزيز ونشر ثقافة العمل التطوعي</strong> بين طلاب المرحلة الثانوية.</li>
+                                
+                                <li><strong>بناء الاتجاهات والقيم الإيجابية</strong> لدى الطالب.</li>
+                                
+                                <li><strong>تفاعل الطالب مع المجتمع المحيط</strong> وتزويده بالخبرات المتميزة.</li>
+                                
+                                <li><strong>مشاركة الطالب في العمل التطوعي</strong> الذي يتواءم مع مساره التعليمي في المرحلة الثانوية.</li>
+                                
+                                <li><strong>تنمية شخصية الطالب المتطوع</strong> في المجال المعرفي، والاجتماعي، والانفعالي، والمهاري من خلال العمل التطوعي.</li>
+                            </ul>
+                            
+                            <div class="divider"></div>
+                            
+                            <div style="background: var(--light-green); padding: 1.5rem; border-radius: var(--border-radius); border-right: 4px solid var(--accent-green);">
+                                <h4 style="color: var(--accent-green); margin-bottom: 1rem;">المخرجات المتوقعة</h4>
+                                <p style="line-height: 1.8;">
+                                    تخريج جيل واعٍ ومسؤول يحمل قيم العطاء والمساهمة الإيجابية في المجتمع، 
+                                    قادر على التفاعل الإيجابي مع تحديات المستقبل ومتطلبات رؤية المملكة 2030.
+                                </p>
+                            </div>
+                        </div>
+                    `
+                },
+                
+                ethics: {
+                    title: 'الميثاق الأخلاقي',
+                    subtitle: 'الضوابط والقيم والمبادئ التي تحكم العمل التطوعي',
+                    body: `
+                        <div class="modal-text">
+                            <div style="background: var(--light-purple); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;">
+                                <p style="font-style: italic; font-size: 1.1rem; color: var(--primary-purple); font-weight: 600;">
+                                    يهدف هذا الميثاق إلى توضيح الضوابط والقيم والمبادئ التي تحكم قواعد العمل التطوعي للطلاب وتحفظ حقوقهم أثناء العمل التطوعي
+                                </p>
+                            </div>
+                            
+                            <h4 style="color: var(--primary-pink); font-size: 1.4rem; margin-bottom: 1rem;">واجبات المتطوع</h4>
+                            <ul class="modal-list">
+                                <li>الالتزام بالقيم الإسلامية والمجتمعية والميثاق الأخلاقي للعمل التطوعي والأنظمة والتعليمات والضوابط الخاصة بالجهة المستفيدة.</li>
+                                
+                                <li>إنجاز العمل التطوعي المكلف به بإتقان وأمانة ونزاهة، وفق مقتضيات العمل التطوعي ومبادئه وأهدافه.</li>
+                                
+                                <li>المحافظة على العهد المستلمة، وإعادتها بعد انتهاء العمل التطوعي إلى الجهة المستفيدة.</li>
+                                
+                                <li>الحفاظ على سرية المعلومات ذات الخصوصية المتعلقة بالجهة المستفيدة أو الفرصة التطوعية وبيانات المستفيدين، وعدم إفشاءها لأي طرف ثالث أثناء أو بعد انتهاء العمل التطوعي.</li>
+                                
+                                <li>الإفصاح للمعنيين عن أي تضارب للمصالح قد ينشأ من عمله التطوعي قبل المشاركة فيه، أو متى ظهر تضارب بالمصالح.</li>
+                                
+                                                                <li>التقيد بجميع تعليمات ووسائل الأمن والسلامة عند تنفيذ الفرص التطوعية، وخاصة ذات الطبيعة الميدانية، والإفصاح عن الحالة الصحية للمتطوع التي تتطلب رعاية خاصة.</li>
+                                
+                                <li>عدم الإدلاء أو التصريح أو النشر لأي معلومة تخص الجهة المستفيدة في أي وسيلة إعلامية أو وسائل التواصل الاجتماعي دون الحصول على إذن خطي من الجهة المستفيدة.</li>
+                            </ul>
+                            
+                            <h4 style="color: var(--accent-green); font-size: 1.4rem; margin: 2rem 0 1rem;">حقوق المتطوع</h4>
+                            <ul class="modal-list">
+                                <li>التقديم على كافة الفرص التطوعية المتاحة لدى الجهات المستفيدة ما دامت تتوفر فيهم المتطلبات الخاصة بالفرص التطوعية.</li>
+                                
+                                <li>الإشعار بوصول طلبات الانضمام للفرص التطوعية، والرد عليهم بقبول أو رفض طلباتهم.</li>
+                                
+                                <li>التعريف بالجهة المستفيدة التي سيتطوع معها وآلياتها وإجراءاتها الخاصة بإدارة العمل التطوعي.</li>
+                                
+                                <li>التعريف بتفاصيل تنفيذ الفرص التطوعية، وآلية الإشراف والدعم المخصص لها.</li>
+                                
+                                <li>الحصول على الموارد اللازمة لأداء الفرص التطوعية حسب طبيعة كل فرصة واحتياجاتها.</li>
+                                
+                                <li>التدريب على المهارات والمعارف اللازمة لأداء فرصهم التطوعية التي تحتاج إلى تدريب بالمستوى المطلوب.</li>
+                                
+                                <li>الحفاظ على سرية بيانات المتطوعين الشخصية وعدم تداولها مع أي طرف ثالث دون علمهم.</li>
+                                
+                                <li>الحصول على التقييم والتغذية الراجعة حول أدائهم في الفرص التطوعية ومقترحات التطوير والتحسين.</li>
+                                
+                                <li>التعويض عن أي مصروفات تم تكليفهم بها أثناء أداء فرصهم التطوعية بعد الحصول على موافقة الجهة المستفيدة.</li>
+                                
+                                <li>الحصول على شهادة تطوع وخبرة تتضمن مسمى الفرصة التطوعية المنجزة ونطاقها الزمني وساعاتها ووصف الخبرة المكتسبة.</li>
+                                
+                                <li>توفير بيئة آمنة لممارسة الأعمال التطوعية وتطبيق إجراءات الأمن والسلامة.</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                
+                plan: {
+                    title: 'الخطة',
+                    subtitle: 'خطة العمل التطوعي الشاملة',
+                    body: `
+                        <div class="modal-text">
+                            <div style="text-align: center; margin-bottom: 2rem;">
+                                <div style="background: var(--light-pink); padding: 2rem; border-radius: var(--border-radius); border: 2px solid var(--primary-pink);">
+                                    <h4 style="color: var(--primary-pink); font-size: 1.6rem; margin-bottom: 1rem;">
+                                        <i class="fas fa-project-diagram"></i> خطة العمل التطوعي الاستراتيجية
+                                    </h4>
+                                    <p style="font-size: 1.1rem; color: var(--text-medium);">
+                                        خطة شاملة ومتكاملة لتنفيذ البرامج التطوعية في المؤسسات التعليمية
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                                
+                                <div style="background: var(--light-green); padding: 1.5rem; border-radius: var(--border-radius); border-right: 4px solid var(--accent-green);">
+                                    <h5 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 1rem;">
+                                        <i class="fas fa-play-circle"></i> المرحلة الأولى: التخطيط والإعداد
+                                    </h5>
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 0.5rem;">📋 وضع الخطة الاستراتيجية</li>
+                                        <li style="margin-bottom: 0.5rem;">👥 تشكيل فرق العمل</li>
+                                        <li style="margin-bottom: 0.5rem;">📚 إعداد المواد التدريبية</li>
+                                        <li style="margin-bottom: 0.5rem;">🔗 بناء الشراكات</li>
+                                    </ul>
+                                </div>
+                                
+                                <div style="background: var(--light-gold); padding: 1.5rem; border-radius: var(--border-radius); border-right: 4px solid var(--gold);">
+                                    <h5 style="color: var(--text-dark); font-size: 1.2rem; margin-bottom: 1rem;">
+                                        <i class="fas fa-users"></i> المرحلة الثانية: التدريب والتأهيل
+                                    </h5>
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 0.5rem;">🎓 تدريب المنسقين</li>
+                                        <li style="margin-bottom: 0.5rem;">📖 ورش العمل للطلاب</li>
+                                        <li style="margin-bottom: 0.5rem;">💻 التدريب الإلكتروني</li>
+                                        <li style="margin-bottom: 0.5rem;">📋 تقييم الكفاءات</li>
+                                    </ul>
+                                </div>
+                                
+                                <div style="background: var(--light-purple); padding: 1.5rem; border-radius: var(--border-radius); border-right: 4px solid var(--primary-purple);">
+                                    <h5 style="color: var(--primary-purple); font-size: 1.2rem; margin-bottom: 1rem;">
+                                        <i class="fas fa-rocket"></i> المرحلة الثالثة: التنفيذ والتطبيق
+                                    </h5>
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 0.5rem;">🚀 إطلاق البرامج</li>
+                                        <li style="margin-bottom: 0.5rem;">📊 متابعة التقدم</li>
+                                        <li style="margin-bottom: 0.5rem;">🔄 التحسين المستمر</li>
+                                        <li style="margin-bottom: 0.5rem;">📈 قياس الأثر</li>
+                                    </ul>
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <div style="background: var(--gradient-primary); padding: 2rem; border-radius: var(--border-radius); text-align: center; color: white;">
+                                <h4 style="margin-bottom: 1rem;">
+                                    <i class="fas fa-chart-line"></i> مؤشرات الأداء الرئيسية
+                                </h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                                    <div>
+                                        <div style="font-size: 2rem; font-weight: 900;">40</div>
+                                        <div style="font-size: 0.9rem;">ساعة تطوعية</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 2rem; font-weight: 900;">100%</div>
+                                        <div style="font-size: 0.9rem;">نسبة المشاركة</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 2rem; font-weight: 900;">95%</div>
+                                        <div style="font-size: 0.9rem;">رضا المستفيدين</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 2rem; font-weight: 900;">12</div>
+                                        <div style="font-size: 0.9rem;">شهر تنفيذ</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                
+                team: {
+                    title: 'فريق التخطيط',
+                    subtitle: 'الفريق المتخصص في إعداد وتنفيذ برامج العمل التطوعي',
+                    body: `
+                        <div class="modal-text">
+                            <div style="text-align: center; margin-bottom: 2rem;">
+                                <div style="background: var(--gradient-primary); color: white; padding: 2rem; border-radius: var(--border-radius);">
+                                    <h4 style="font-size: 1.6rem; margin-bottom: 1rem;">
+                                        <i class="fas fa-users"></i> فريق التخطيط والتنفيذ
+                                    </h4>
+                                    <p style="font-size: 1.1rem; opacity: 0.9;">
+                                        فريق متخصص ومتنوع من الخبراء والمختصين في مجال العمل التطوعي التعليمي
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                                
+                                <div style="background: var(--white); border: 2px solid var(--primary-pink); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-medium);">
+                                    <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: 900;">
+                                        م.ح
+                                    </div>
+                                    <h5 style="color: var(--primary-pink); font-size: 1.3rem; margin-bottom: 0.5rem;">معاذ الحارثي</h5>
+                                    <p style="color: var(--accent-green); font-weight: 600; margin-bottom: 1rem;">قائد فريق التخطيط</p>
+                                    <p style="color: var(--text-medium); line-height: 1.6;">
+                                        مسؤول عن التخطيط الاستراتيجي والإشراف العام على تنفيذ برامج العمل التطوعي التعليمي
+                                    </p>
+                                </div>
+                                
+                                <div style="background: var(--white); border: 2px solid var(--accent-green); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-medium);">
+                                    <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: 900;">
+                                        أ.س
+                                    </div>
+                                    <h5 style="color: var(--accent-green); font-size: 1.3rem; margin-bottom: 0.5rem;">أ. سارة المحمدي</h5>
+                                    <p style="color: var(--primary-pink); font-weight: 600; margin-bottom: 1rem;">منسقة البرامج التدريبية</p>
+                                    <p style="color: var(--text-medium); line-height: 1.6;">
+                                        متخصصة في تطوير وتنفيذ البرامج التدريبية للطلاب المتطوعين والمشرفين
+                                    </p>
+                                </div>
+                                
+                                <div style="background: var(--white); border: 2px solid var(--gold); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-medium);">
+                                    <div style="width: 80px; height: 80px; background: var(--gradient-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--text-dark); font-size: 2rem; font-weight: 900;">
+                                        د.أ
+                                    </div>
+                                    <h5 style="color: var(--text-dark); font-size: 1.3rem; margin-bottom: 0.5rem;">د. أحمد العثمان</h5>
+                                    <p style="color: var(--accent-green); font-weight: 600; margin-bottom: 1rem;">مستشار التقييم والجودة</p>
+                                    <p style="color: var(--text-medium); line-height: 1.6;">
+                                        خبير في قياس الأثر وتقييم جودة البرامج التطوعية والتطوير المستمر
+                                    </p>
+                                </div>
+                                
+                                <div style="background: var(--white); border: 2px solid var(--primary-purple); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-medium);">
+                                    <div style="width: 80px; height: 80px; background: var(--gradient-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: 900;">
+                                        أ.ف
+                                    </div>
+                                    <h5 style="color: var(--primary-purple); font-size: 1.3rem; margin-bottom: 0.5rem;">أ. فاطمة الزهراني</h5>
+                                    <p style="color: var(--accent-green); font-weight: 600; margin-bottom: 1rem;">منسقة الشراكات المجتمعية</p>
+                                    <p style="color: var(--text-medium); line-height: 1.6;">
+                                        مسؤولة عن بناء الشراكات وتنسيق التعاون مع المؤسسات المجتمعية
+                                    </p>
+                                </div>
+                                
+                                <div style="background: var(--white); border: 2px solid var(--accent-green); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-medium);">
+                                    <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: 900;">
+                                        م.خ
+                                    </div>
+                                    <h5 style="color: var(--accent-green); font-size: 1.3rem; margin-bottom: 0.5rem;">م. خالد الشهري</h5>
+                                    <p style="color: var(--primary-pink); font-weight: 600; margin-bottom: 1rem;">مطور المنصات الرقمية</p>
+                                    <p style="color: var(--text-medium); line-height: 1.6;">
+                                        متخصص في تطوير وإدارة المنصات الإلكترونية لإدارة العمل التطوعي
+                                    </p>
+                                </div>
+                                
+                                <div style="background: var(--white); border: 2px solid var(--primary-pink); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-medium);">
+                                    <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: 900;">
+                                        أ.ن
+                                    </div>
+                                    <h5 style="color: var(--primary-pink); font-size: 1.3rem; margin-bottom: 0.5rem;">أ. نورا القحطاني</h5>
+                                    <p style="color: var(--accent-green); font-weight: 600; margin-bottom: 1rem;">مسؤولة الإعلام والتوعية</p>
+                                    <p style="color: var(--text-medium); line-height: 1.6;">
+                                        خبيرة في الاتصال والإعلام المؤسسي ونشر ثقافة العمل التطوعي
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <div style="background: var(--light-gray); padding: 2rem; border-radius: var(--border-radius); text-align: center;">
+                                <h4 style="color: var(--primary-pink); margin-bottom: 1rem;">
+                                    <i class="fas fa-handshake"></i> اللجان المساندة
+                                </h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;">
+                                    <span class="badge">لجنة التدريب والتطوير</span>
+                                    <span class="badge">لجنة المتابعة والتقييم</span>
+                                    <span class="badge">لجنة الشراكات المجتمعية</span>
+                                    <span class="badge">لجنة الإعلام والتوثيق</span>
+                                    <span class="badge">لجنة الجودة والاعتماد</span>
+                                    <span class="badge">لجنة الأمن والسلامة</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            return contents[section] || {
+                title: 'قسم غير موجود',
+                subtitle: 'عذراً، هذا القسم غير متوفر',
+                body: '<p>عذراً، المحتوى المطلوب غير متوفر حالياً.</p>'
+            };
+        }
+
+        // تحميل إعدادات المستخدم
+        function loadUserPreferences() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const themeIcon = document.querySelector('#themeToggle i');
+            
+            document.body.setAttribute('data-theme', savedTheme);
+            themeIcon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        // حفظ إعدادات المستخدم
+        function saveUserActivity() {
+            const activity = {
+                lastVisit: new Date().toISOString(),
+                visitCount: (localStorage.getItem('visitCount') || 0) + 1,
+                currentUser: 'muathtvtc501',
+                timestamp: '2025-09-03 20:16:34',
+                userAgent: navigator.userAgent.substring(0, 100)
+            };
+            
+            localStorage.setItem('volunteerFileActivity', JSON.stringify(activity));
+            localStorage.setItem('visitCount', activity.visitCount);
+        }
+
+        // حفظ النشاط عند مغادرة الصفحة
+        window.addEventListener('beforeunload', saveUserActivity);
+
+        // تحديث الوقت في الهيدر
+        function updateDateTime() {
+            const now = new Date();
+            const utcString = now.toISOString().slice(0, 19).replace('T', ' ');
+            const headerTop = document.querySelector('.header-top div');
+            
+            if (headerTop) {
+                headerTop.innerHTML = `وزارة التعليم - المملكة العربية السعودية | رؤية 2030`;
+            }
+        }
+
+        // تحديث الوقت كل دقيقة
+        setInterval(updateDateTime, 60000);
+
+        // رسائل النظام
+        setTimeout(() => {
+            console.log('🌸 ═══════════════════════════════════════════════════════════');
+            console.log('✅ تم تحميل ملف العمل التطوعي بنجاح!');
+            console.log('🎨 التصميم: ألوان وردية وبنفسجية احترافية');
+            console.log('🔥 المميزات المفعلة:');
+            console.log('   🏛️ شعارات وزارة التعليم ورؤية 2030');
+            console.log('   🌙 الوضع الليلي والنهاري');
+            console.log('   📱 دعم كامل للهواتف المحمولة');
+            console.log('   📋 فهرس تفاعلي شامل');
+            console.log('   💼 مودال احترافي للمحتوى');
+            console.log('   📊 خطة العمل التطوعي المتكاملة');
+            console.log('   👥 فريق التخطيط المتخصص');
+            console.log('   ⚖️ الميثاق الأخلاقي الشامل');
+            console.log('🎯 النظام جاهز للاستخدام التعليمي!');
+            console.log('🌸 ═══════════════════════════════════════════════════════════');
+        }, 2000);
+
+        // تسجيل معلومات النظام
+        setTimeout(() => {
+            console.log('📋 ═══════════════ معلومات النظام ═══════════════');
+            console.log('🏗️ المطور: muathtvtc501');
+            console.log('👤 المستخدم الحالي: muathtvtc501');
+            console.log('📅 التاريخ والوقت: 2025-09-03 20:16:34 UTC');
+            console.log('🏛️ وزارة التعليم - المملكة العربية السعودية');
+            console.log('🎯 رؤية المملكة 2030');
+            console.log('📚 ملف العمل التطوعي الشامل');
+            console.log('🎨 تصميم احترافي متجاوب بألوان وردية وبنفسجية');
+            console.log('⚡ تفاعلية عالية ومميزات متقدمة');
+            console.log('📱 متوافق مع جميع الأجهزة المحمولة');
+            console.log('📋 ═══════════════════════════════════════════════');
+        }, 5000);
+
+        // رسالة ختامية
+        setTimeout(() => {
+            console.log('🌸 شكراً لاستخدام ملف العمل التطوعي');
+            console.log('🌟 معاً نحو تحقيق رؤية المملكة 2030');
+            console.log('📚 التعليم أساس التنمية والتقدم');
+            console.log('🤝 العمل التطوعي مسؤولية مجتمعية');
+            console.log('💖 تصميم وردي وبنفسجي جميل ومتجاوب');
+        }, 8000);
+    </script>
+</body>
+</html>

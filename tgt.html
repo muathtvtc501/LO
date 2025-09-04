@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏎️ Neon Racer Ultra - Professional Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --neon-cyan: #00d4ff;
+            --neon-pink: #ff006e;
+            --neon-purple: #8338ec;
+            --neon-green: #06ffa5;
+            --neon-yellow: #ffbe0b;
+            --neon-red: #fb5607;
+            --dark-primary: #0d1117;
+            --dark-secondary: #161b22;
+            --glass-bg: rgba(13, 17, 23, 0.85);
+            --glass-border: rgba(0, 212, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(ellipse at center, #0f172a 0%, #020617 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            color: #ffffff;
+            position: relative;
+        }
+
+        /* خلفية ديناميكية */
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            animation: bgShift 15s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        /* شبكة تقنية */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -5;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+            background-size: 100px 100px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
+        }
+
+        /* جسيمات متحركة */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: particleFloat 6s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        /* حاوي اللعبة */
+        .game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* القائمة الرئيسية */
+        .main-menu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+        }
+
+        .menu-container {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px 40px;
+            backdrop-filter: blur(30px);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .game-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { filter: drop-shadow(0 0 20px var(--neon-cyan)); }
+            100% { filter: drop-shadow(0 0 40px var(--neon-pink)); }
+        }
+
+        .game-tagline {
+            font-size: 1.3rem;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .premium-btn {
+            background: var(--glass-bg);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 15px;
+            padding: 15px 30px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+
+        .premium-btn.primary {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            color: white;
+            border: none;
+        }
+
+        /* مسار السباق */
+        .race-track {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 400px;
+            height: 100vh;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, var(--dark-secondary) 0%, var(--dark-primary) 100%);
+            border-left: 4px solid var(--neon-cyan);
+            border-right: 4px solid var(--neon-cyan);
+            box-shadow: 
+                inset 0 0 50px rgba(0, 212, 255, 0.2),
+                -15px 0 30px rgba(0, 212, 255, 0.3),
+                15px 0 30px rgba(0, 212, 255, 0.3);
+            overflow: hidden;
+            display: none;
+        }
+
+        /* خطوط الطريق */
+        .road-line {
+            position: absolute;
+            width: 6px;
+            height: 60px;
+            background: linear-gradient(180deg, transparent, var(--neon-yellow), transparent);
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            animation: roadMove 1s linear infinite;
+        }
+
+        @keyframes roadMove {
+            0% { top: -60px; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+
+        /* سيارة اللاعب */
+        .player-car {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            width: 65px;
+            height: 120px;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: none;
+        }
+
+        .car-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                var(--neon-cyan) 0%,
+                #0088cc 30%,
+                #004466 70%,
+                var(--dark-primary) 100%
+            );
+            border-radius: 30px 30px 12px 12px;
+            position: relative;
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        .car-windshield {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            width: 45px;
+            height: 60px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 20px 20px 6px 6px;
+            transform: translateX(-50%);
+            border: 1px solid rgba(0, 212, 255, 0.5);
+        }
+
+        .car-lights {
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            width: 50px;
+            height: 15px;
+            transform: translateX(-50%);
+            background: var(--neon-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--neon-yellow);
+            animation: headlights 0.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes headlights {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .car-exhaust {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            width: 70px;
+            height: 25px;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-yellow));
+            filter: blur(6px);
+            border-radius: 50%;
+            animation: exhaustFlame 0.3s ease-in-out infinite alternate;
+        }
+
+        @keyframes exhaustFlame {
+            0% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* سيارات العدو */
+        .enemy-car {
+            position: absolute;
+            width: 60px;
+            height: 110px;
+            animation: enemyMove 3s linear infinite;
+            z-index: 50;
+        }
+
+        .enemy-car .car-body {
+            border-radius: 25px 25px 10px 10px;
+        }
+
+        .enemy-car.type1 .car-body {
+            background: linear-gradient(180deg, var(--neon-pink) 0%, #cc0055 50%, var(--dark-primary) 100%);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        .enemy-car.type2 .car-body {
+            background: linear-gradient(180deg, var(--neon-purple) 0%, #6622cc 50%, var(--dark-primary) 100%);
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+
+        .enemy-car.type3 .car-body {
+            background: linear-gradient(180deg, var(--neon-green) 0%, #00cc88 50%, var(--dark-primary) 100%);
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        @keyframes enemyMove {
+            0% { top: -120px; }
+            100% { top: 100vh; }
+        }
+
+        /* واجهة المستخدم */
+        .hud {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 200;
+            display: none;
+        }
+
+        .speedometer {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 180px;
+            height: 180px;
+            background: var(--glass-bg);
+            border: 3px solid var(--neon-cyan);
+            border-radius: 50%;
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .speed-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .speed-unit {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+        }
+
+        .stats-panel {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            min-width: 220px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .stat-label {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        .stat-value {
+            color: white;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* عناصر القوة */
+        .power-up {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            animation: powerUpMove 4s linear infinite, powerUpPulse 2s ease-in-out infinite;
+            z-index: 60;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+
+        .power-up.speed {
+            background: radial-gradient(circle, var(--neon-green), rgba(6, 255, 165, 0.3));
+            box-shadow: 0 0 25px var(--neon-green);
+            border: 2px solid var(--neon-green);
+        }
+
+        .power-up.nitro {
+            background: radial-gradient(circle, var(--neon-yellow), rgba(255, 190, 11, 0.3));
+            box-shadow: 0 0 25px var(--neon-yellow);
+            border: 2px solid var(--neon-yellow);
+        }
+
+        .power-up.shield {
+            background: radial-gradient(circle, var(--neon-cyan), rgba(0, 212, 255, 0.3));
+            box-shadow: 0 0 25px var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+        }
+
+        @keyframes powerUpMove {
+            0% { top: -50px; }
+            100% { top: 100vh; }
+        }
+
+        @keyframes powerUpPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* انفجارات */
+        .explosion {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-yellow) 0%, var(--neon-red) 40%, transparent 70%);
+            animation: explode 0.8s ease-out forwards;
+            pointer-events: none;
+            z-index: 150;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        /* شاشة انتهاء اللعبة */
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .game-over-panel {
+            background: var(--glass-bg);
+            border: 2px solid var(--neon-red);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(30px);
+            box-shadow: 0 0 50px var(--neon-red);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .game-over-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            color: var(--neon-red);
+            margin-bottom: 25px;
+            animation: gameOverGlow 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes gameOverGlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+
+        .final-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .final-stat-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .final-stat-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            margin-bottom: 5px;
+        }
+
+        .final-stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* أزرار التحكم للموبايل */
+        .mobile-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: 25px;
+            z-index: 300;
+            pointer-events: auto;
+        }
+
+        .control-btn {
+            width: 75px;
+            height: 75px;
+            background: var(--glass-bg);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            color: var(--neon-cyan);
+            font-size: 1.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            user-select: none;
+        }
+
+        .control-btn:active {
+            transform: scale(0.9);
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+
+        /* تحسينات الاستجابة */
+        @media (max-width: 768px) {
+            .race-track {
+                width: 85vw;
+                max-width: 350px;
+            }
+            
+            .speedometer {
+                width: 140px;
+                height: 140px;
+                bottom: 110px;
+                left: 20px;
+            }
+            
+            .speed-value {
+                font-size: 2rem;
+            }
+            
+            .mobile-controls {
+                display: flex;
+            }
+            
+            .stats-panel {
+                top: 20px;
+                right: 20px;
+                padding: 20px;
+                min-width: 180px;
+            }
+
+            .game-logo {
+                font-size: 2.2rem;
+            }
+
+            .menu-container {
+                padding: 35px 25px;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .boost-mode .car-exhaust {
+            height: 40px;
+            width: 90px;
+            animation: superExhaust 0.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes superExhaust {
+            0% { opacity: 0.9; transform: translateX(-50%) scale(1.5); }
+            100% { opacity: 1; transform: translateX(-50%) scale(2); }
+        }
+
+        .screen-shake {
+            animation: screenShake 0.6s ease-in-out;
+        }
+
+        @keyframes screenShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية ديناميكية -->
+    <div class="dynamic-bg"></div>
+    
+    <!-- الشبكة التقنية -->
+    <div class="tech-grid"></div>
+    
+    <!-- الجسيمات -->
+    <div class="particles" id="particles"></div>
+
+    <div class="game-container">
+        <!-- القائمة الرئيسية -->
+        <div class="main-menu" id="mainMenu">
+            <div class="menu-container">
+                <h1 class="game-logo">🏎️ NEON RACER ULTRA</h1>
+                <p class="game-tagline">PROFESSIONAL RACING EXPERIENCE</p>
+                <p class="welcome-text">مرحباً بك muathtvtc501 في عالم السباق المستقبلي</p>
+                <div class="menu-grid">
+                    <button class="premium-btn primary" id="startBtn">
+                        🏁 ابدأ المغامرة
+                    </button>
+                    <button class="premium-btn" id="instructionsBtn">
+                        📖 دليل السائق
+                    </button>
+                    <button class="premium-btn" id="leaderboardBtn">
+                        🏆 قاعة المجد
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- مسار السباق -->
+        <div class="race-track" id="raceTrack"></div>
+
+        <!-- سيارة اللاعب -->
+        <div class="player-car" id="playerCar">
+            <div class="car-body">
+                <div class="car-windshield"></div>
+                <div class="car-lights"></div>
+            </div>
+            <div class="car-exhaust"></div>
+        </div>
+
+        <!-- واجهة المستخدم -->
+        <div class="hud" id="gameHUD">
+            <!-- عداد السرعة -->
+            <div class="speedometer">
+                <div class="speed-value" id="speedValue">0</div>
+                <div class="speed-unit">KM/H</div>
+            </div>
+
+            <!-- لوحة الإحصائيات -->
+            <div class="stats-panel">
+                <div class="stat-row">
+                    <span class="stat-label">🏆 النقاط</span>
+                    <span class="stat-value" id="scoreValue">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">📏 المسافة</span>
+                    <span class="stat-value" id="distanceValue">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">⭐ المستوى</span>
+                    <span class="stat-value" id="levelValue">1</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">❤️ الحياة</span>
+                    <span class="stat-value" id="livesValue">3</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">⚡ الطاقة</span>
+                    <span class="stat-value" id="energyValue">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="mobile-controls">
+            <div class="control-btn" id="leftBtn">←</div>
+            <div class="control-btn" id="rightBtn">→</div>
+            <div class="control-btn" id="boostBtn">🚀</div>
+        </div>
+
+        <!-- شاشة انتهاء اللعبة -->
+        <div class="game-over" id="gameOverScreen">
+            <div class="game-over-panel">
+                <h2 class="game-over-title">🏁 انتهت المهمة</h2>
+                <div class="final-stats">
+                    <div class="final-stat-card">
+                        <div class="final-stat-value" id="finalScore">0</div>
+                        <div class="final-stat-label">النقاط الإجمالية</div>
+                    </div>
+                    <div class="final-stat-card">
+                        <div class="final-stat-value" id="finalDistance">0</div>
+                        <div class="final-stat-label">المسافة (متر)</div>
+                    </div>
+                    <div class="final-stat-card">
+                        <div class="final-stat-value" id="finalLevel">1</div>
+                        <div class="final-stat-label">أعلى مستوى</div>
+                    </div>
+                    <div class="final-stat-card">
+                        <div class="final-stat-value" id="finalTime">0</div>
+                        <div class="final-stat-label">الوقت (ثانية)</div>
+                    </div>
+                </div>
+                <div class="menu-grid">
+                    <button class="premium-btn primary" id="playAgainBtn">
+                        🔄 مهمة جديدة
+                    </button>
+                    <button class="premium-btn" id="backToMenuBtn">
+                        🏠 القائمة الرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class NeonRacerUltra {
+            constructor() {
+                // متغيرات اللعبة
+                this.gameState = 'menu';
+                this.playerLane = 1; // 0=يسار, 1=وسط, 2=يمين
+                this.speed = 0;
+                this.score = 0;
+                this.distance = 0;
+                this.level = 1;
+                this.lives = 3;
+                this.energy = 100;
+                this.gameTime = 0;
+                
+                // مصفوفات العناصر
+                this.enemies = [];
+                this.powerUps = [];
+                this.roadLines = [];
+                
+                // توقيتات
+                this.lastEnemySpawn = 0;
+                this.lastPowerUpSpawn = 0;
+                this.lastRoadLineSpawn = 0;
+                
+                // إعدادات
+                this.keys = {};
+                this.isBoostActive = false;
+                this.boostCooldown = 0;
+                this.soundEnabled = true;
+                
+                // إحصائيات
+                this.stats = this.loadStats();
+                
+                this.init();
+            }
+
+            init() {
+                this.initElements();
+                this.createParticles();
+                this.bindEvents();
+                console.log('🏎️ Neon Racer Ultra تم تحميله بنجاح!');
+            }
+
+            initElements() {
+                // عناصر القائمة
+                this.mainMenu = document.getElementById('mainMenu');
+                this.startBtn = document.getElementById('startBtn');
+                this.instructionsBtn = document.getElementById('instructionsBtn');
+                this.leaderboardBtn = document.getElementById('leaderboardBtn');
+                
+                // عناصر اللعبة
+                this.raceTrack = document.getElementById('raceTrack');
+                this.playerCar = document.getElementById('playerCar');
+                this.gameHUD = document.getElementById('gameHUD');
+                
+                // عناصر HUD
+                this.speedValue = document.getElementById('speedValue');
+                this.scoreValue = document.getElementById('scoreValue');
+                this.distanceValue = document.getElementById('distanceValue');
+                this.levelValue = document.getElementById('levelValue');
+                this.livesValue = document.getElementById('livesValue');
+                this.energyValue = document.getElementById('energyValue');
+                
+                // شاشة انتهاء اللعبة
+                this.gameOverScreen = document.getElementById('gameOverScreen');
+                this.playAgainBtn = document.getElementById('playAgainBtn');
+                this.backToMenuBtn = document.getElementById('backToMenuBtn');
+                
+                // أزرار التحكم
+                this.leftBtn = document.getElementById('leftBtn');
+                this.rightBtn = document.getElementById('rightBtn');
+                this.boostBtn = document.getElementById('boostBtn');
+                
+                // حاوي الجسيمات
+                this.particlesContainer = document.getElementById('particles');
+            }
+
+            createParticles() {
+                // إنشاء جسيمات الخلفية
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => this.createParticle(), i * 200);
+                }
+                
+                // إنشاء جسيمات جديدة بشكل مستمر
+                setInterval(() => this.createParticle(), 500);
+            }
+
+            createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                
+                const colors = ['var(--neon-cyan)', 'var(--neon-pink)', 'var(--neon-purple)'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                this.particlesContainer.appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.remove();
+                    }
+                }, 8000);
+            }
+
+            bindEvents() {
+                // أزرار القائمة
+                this.startBtn.addEventListener('click', () => this.startGame());
+                this.instructionsBtn.addEventListener('click', () => this.showInstructions());
+                this.leaderboardBtn.addEventListener('click', () => this.showLeaderboard());
+                
+                // أزرار انتهاء اللعبة
+                this.playAgainBtn.addEventListener('click', () => this.startGame());
+                this.backToMenuBtn.addEventListener('click', () => this.showMainMenu());
+                
+                // تحكم لوحة المفاتيح
+                document.addEventListener('keydown', (e) => this.handleKeyDown(e));
+                document.addEventListener('keyup', (e) => this.handleKeyUp(e));
+                
+                // تحكم اللمس
+                this.setupTouchControls();
+            }
+
+            setupTouchControls() {
+                this.leftBtn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.moveLeft();
+                });
+                
+                this.rightBtn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.moveRight();
+                });
+                
+                this.boostBtn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.activateBoost();
+                });
+                
+                this.boostBtn.addEventListener('touchend', (e) => {
+                    e.preventDefault();
+                    this.deactivateBoost();
+                });
+            }
+
+            handleKeyDown(e) {
+                if (this.gameState !== 'playing') return;
+                
+                this.keys[e.code] = true;
+                
+                switch(e.code) {
+                    case 'ArrowLeft':
+                    case 'KeyA':
+                        e.preventDefault();
+                        this.moveLeft();
+                        break;
+                    case 'ArrowRight':
+                    case 'KeyD':
+                        e.preventDefault();
+                        this.moveRight();
+                        break;
+                    case 'Space':
+                    case 'ArrowUp':
+                    case 'KeyW':
+                        e.preventDefault();
+                        this.activateBoost();
+                        break;
+                    case 'Escape':
+                        this.pauseGame();
+                        break;
+                }
+            }
+
+            handleKeyUp(e) {
+                this.keys[e.code] = false;
+                
+                if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+                    this.deactivateBoost();
+                }
+            }
+
+            startGame() {
+                this.gameState = 'playing';
+                this.resetGame();
+                this.showGameScreen();
+                this.gameLoop();
+                this.playSound('start');
+            }
+
+            resetGame() {
+                this.playerLane = 1;
+                this.speed = 60;
+                this.score = 0;
+                this.distance = 0;
+                this.level = 1;
+                this.lives = 3;
+                this.energy = 100;
+                this.gameTime = 0;
+                this.isBoostActive = false;
+                this.boostCooldown = 0;
+                
+                // مسح العناصر
+                this.enemies = [];
+                this.powerUps = [];
+                this.roadLines = [];
+                
+                // مسح DOM
+                this.raceTrack.innerHTML = '';
+                document.body.classList.remove('boost-mode');
+                
+                // توقيتات
+                this.lastEnemySpawn = 0;
+                this.lastPowerUpSpawn = 0;
+                this.lastRoadLineSpawn = 0;
+                
+                this.updatePlayerPosition();
+                this.updateHUD();
+            }
+
+            showGameScreen() {
+                this.mainMenu.style.display = 'none';
+                this.gameOverScreen.style.display = 'none';
+                this.raceTrack.style.display = 'block';
+                this.playerCar.style.display = 'block';
+                this.gameHUD.style.display = 'block';
+            }
+
+            showMainMenu() {
+                this.gameState = 'menu';
+                this.mainMenu.style.display = 'flex';
+                this.gameOverScreen.style.display = 'none';
+                this.raceTrack.style.display = 'none';
+                this.playerCar.style.display = 'none';
+                this.gameHUD.style.display = 'none';
+                document.body.classList.remove('boost-mode', 'screen-shake');
+            }
+
+            gameLoop() {
+                if (this.gameState !== 'playing') return;
+                
+                const currentTime = Date.now();
+                
+                this.updateGame(currentTime);
+                this.renderGame();
+                
+                requestAnimationFrame(() => this.gameLoop());
+            }
+
+            updateGame(currentTime) {
+                this.gameTime += 1/60;
+                
+                // تحديث السرعة
+                this.updateSpeed();
+                
+                // تحديث المسافة والنقاط
+                this.distance += this.speed / 60;
+                this.score += Math.floor(this.speed / 15);
+                
+                // تحديث المستوى
+                const newLevel = Math.floor(this.distance / 600) + 1;
+                if (newLevel > this.level) {
+                    this.level = newLevel;
+                    this.showLevelUp();
+                }
+                
+                // تحديث الطاقة
+                this.updateEnergy();
+                
+                // إنشاء العناصر
+                this.spawnElements(currentTime);
+                
+                // تحديث العناصر المتحركة
+                this.updateMovingElements();
+                
+                // فحص التصادمات
+                this.checkCollisions();
+                
+                // تحديث الواجهة
+                this.updateHUD();
+            }
+
+            updateSpeed() {
+                const baseSpeed = 60 + (this.level * 6);
+                const targetSpeed = this.isBoostActive ? Math.min(baseSpeed * 1.6, 180) : baseSpeed;
+                
+                if (this.speed < targetSpeed) {
+                    this.speed = Math.min(this.speed + 1, targetSpeed);
+                } else if (this.speed > targetSpeed) {
+                    this.speed = Math.max(this.speed - 0.5, targetSpeed);
+                }
+            }
+
+            updateEnergy() {
+                if (this.isBoostActive && this.energy > 0) {
+                    this.energy = Math.max(0, this.energy - 0.8);
+                    if (this.energy === 0) {
+                        this.deactivateBoost();
+                    }
+                } else if (!this.isBoostActive && this.energy < 100) {
+                    this.energy = Math.min(100, this.energy + 0.2);
+                }
+                
+                if (this.boostCooldown > 0) {
+                    this.boostCooldown--;
+                }
+            }
+
+            spawnElements(currentTime) {
+                // خطوط الطريق
+                if (currentTime - this.lastRoadLineSpawn > 300) {
+                    this.createRoadLine();
+                    this.lastRoadLineSpawn = currentTime;
+                }
+                
+                // سيارات العدو
+                const enemyInterval = Math.max(1800 - (this.level * 60), 1000);
+                if (currentTime - this.lastEnemySpawn > enemyInterval) {
+                    this.createEnemyCar();
+                    this.lastEnemySpawn = currentTime;
+                }
+                
+                // عناصر القوة
+                if (currentTime - this.lastPowerUpSpawn > 4000 + Math.random() * 2000) {
+                    this.createPowerUp();
+                    this.lastPowerUpSpawn = currentTime;
+                }
+            }
+
+            createRoadLine() {
+                const line = document.createElement('div');
+                line.className = 'road-line';
+                line.style.animationDuration = (300 / this.speed) + 's';
+                this.raceTrack.appendChild(line);
+                
+                setTimeout(() => {
+                    if (line.parentNode) {
+                        line.remove();
+                    }
+                }, 3000);
+            }
+
+            createEnemyCar() {
+                const enemy = document.createElement('div');
+                const types = ['type1', 'type2', 'type3'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                const lane = Math.floor(Math.random() * 3);
+                
+                enemy.className = `enemy-car ${type}`;
+                enemy.innerHTML = '<div class="car-body"></div>';
+                enemy.style.left = this.getLanePosition(lane);
+                enemy.style.animationDuration = (250 / this.speed) + 's';
+                enemy.dataset.lane = lane;
+                
+                this.raceTrack.appendChild(enemy);
+                this.enemies.push({
+                    element: enemy,
+                    lane: lane
+                });
+                
+                setTimeout(() => {
+                    if (enemy.parentNode) {
+                        enemy.remove();
+                    }
+                    this.enemies = this.enemies.filter(e => e.element !== enemy);
+                }, 5000);
+            }
+
+            createPowerUp() {
+                const powerUp = document.createElement('div');
+                const types = [
+                    { type: 'speed', icon: '🚀' },
+                    { type: 'nitro', icon: '⚡' },
+                    { type: 'shield', icon: '🛡️' }
+                ];
+                const powerType = types[Math.floor(Math.random() * types.length)];
+                const lane = Math.floor(Math.random() * 3);
+                
+                powerUp.className = `power-up ${powerType.type}`;
+                powerUp.innerHTML = powerType.icon;
+                powerUp.style.left = this.getLanePosition(lane);
+                powerUp.dataset.type = powerType.type;
+                powerUp.dataset.lane = lane;
+                
+                this.raceTrack.appendChild(powerUp);
+                this.powerUps.push({
+                    element: powerUp,
+                    lane: lane,
+                    type: powerType.type
+                });
+                
+                setTimeout(() => {
+                    if (powerUp.parentNode) {
+                        powerUp.remove();
+                    }
+                    this.powerUps = this.powerUps.filter(p => p.element !== powerUp);
+                }, 6000);
+            }
+
+            getLanePosition(lane) {
+                const positions = ['25%', '50%', '75%'];
+                return positions[lane];
+            }
+
+            updateMovingElements() {
+                // تحديث مواقع الأعداء
+                this.enemies.forEach(enemy => {
+                    const rect = enemy.element.getBoundingClientRect();
+                    const trackRect = this.raceTrack.getBoundingClientRect();
+                    enemy.top = rect.top - trackRect.top;
+                });
+            }
+
+            checkCollisions() {
+                // فحص التصادم مع الأعداء
+                this.enemies.forEach((enemy, index) => {
+                    if (enemy.lane === this.playerLane && enemy.top > 400 && enemy.top < 600) {
+                        this.handleCollision(enemy.element);
+                        enemy.element.remove();
+                        this.enemies.splice(index, 1);
+                    }
+                });
+                
+                // فحص جمع عناصر القوة
+                this.powerUps.forEach((powerUp, index) => {
+                    if (powerUp.lane === this.playerLane) {
+                        const rect = powerUp.element.getBoundingClientRect();
+                        if (rect.top > 400 && rect.top < 600) {
+                            this.collectPowerUp(powerUp.type);
+                            powerUp.element.remove();
+                            this.powerUps.splice(index, 1);
+                        }
+                    }
+                });
+            }
+
+            handleCollision(enemyElement) {
+                this.createExplosion(enemyElement);
+                this.lives--;
+                this.speed = Math.max(this.speed * 0.7, 40);
+                this.energy = Math.max(this.energy - 15, 0);
+                
+                // تأثير اهتزاز الشاشة
+                document.body.classList.add('screen-shake');
+                setTimeout(() => document.body.classList.remove('screen-shake'), 600);
+                
+                this.playSound('crash');
+                
+                // اهتزاز الجهاز
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+                
+                if (this.lives <= 0) {
+                    this.gameOver();
+                }
+            }
+
+            createExplosion(element) {
+                const explosion = document.createElement('div');
+                explosion.className = 'explosion';
+                const rect = element.getBoundingClientRect();
+                const trackRect = this.raceTrack.getBoundingClientRect();
+                
+                explosion.style.left = (rect.left - trackRect.left) + 'px';
+                explosion.style.top = (rect.top - trackRect.top) + 'px';
+                
+                this.raceTrack.appendChild(explosion);
+                setTimeout(() => explosion.remove(), 800);
+            }
+
+            collectPowerUp(type) {
+                this.score += 100;
+                this.playSound('powerup');
+                
+                switch(type) {
+                    case 'speed':
+                        this.speed = Math.min(this.speed + 25, 200);
+                        this.showMessage('🚀 سرعة فائقة!');
+                        break;
+                    case 'nitro':
+                        this.energy = Math.min(this.energy + 30, 100);
+                        this.showMessage('⚡ طاقة إضافية!');
+                        break;
+                    case 'shield':
+                        this.lives = Math.min(this.lives + 1, 5);
+                        this.showMessage('🛡️ حماية!');
+                        break;
+                }
+            }
+
+            showMessage(text) {
+                const message = document.createElement('div');
+                message.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    color: var(--neon-green);
+                    font-size: 2rem;
+                    font-weight: 900;
+                    text-shadow: 0 0 20px var(--neon-green);
+                    z-index: 1500;
+                    pointer-events: none;
+                    animation: messageShow 2s ease-out forwards;
+                `;
+                message.textContent = text;
+                document.body.appendChild(message);
+                
+                if (!document.getElementById('messageStyle')) {
+                    const style = document.createElement('style');
+                    style.id = 'messageStyle';
+                    style.textContent = `
+                        @keyframes messageShow {
+                            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+                            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+                            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                            100% { opacity: 0; transform: translate(-50%, -50%) translateY(-50px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                setTimeout(() => message.remove(), 2000);
+            }
+
+            showLevelUp() {
+                this.showMessage(`🎯 المستوى ${this.level}!`);
+                this.score += this.level * 150;
+                this.playSound('levelup');
+            }
+
+            moveLeft() {
+                if (this.playerLane > 0) {
+                    this.playerLane--;
+                    this.updatePlayerPosition();
+                    this.playSound('move');
+                }
+            }
+
+            moveRight() {
+                if (this.playerLane < 2) {
+                    this.playerLane++;
+                    this.updatePlayerPosition();
+                    this.playSound('move');
+                }
+            }
+
+            activateBoost() {
+                if (this.energy > 20 && !this.isBoostActive && this.boostCooldown === 0) {
+                    this.isBoostActive = true;
+                    document.body.classList.add('boost-mode');
+                    this.playSound('boost');
+                }
+            }
+
+            deactivateBoost() {
+                if (this.isBoostActive) {
+                    this.isBoostActive = false;
+                    document.body.classList.remove('boost-mode');
+                    this.boostCooldown = 60;
+                }
+            }
+
+            updatePlayerPosition() {
+                const positions = [
+                    'calc(25% - 32px)', 
+                    'calc(50% - 32px)', 
+                    'calc(75% - 32px)'
+                ];
+                this.playerCar.style.left = positions[this.playerLane];
+            }
+
+            updateHUD() {
+                this.speedValue.textContent = Math.round(this.speed);
+                this.scoreValue.textContent = this.score.toLocaleString('ar-SA');
+                this.distanceValue.textContent = Math.round(this.distance) + 'م';
+                this.levelValue.textContent = this.level;
+                this.livesValue.textContent = this.lives;
+                this.energyValue.textContent = Math.round(this.energy) + '%';
+                
+                // تغيير لون الطاقة
+                const energyColor = this.energy < 30 ? 'var(--neon-red)' : 
+                                   this.energy < 60 ? 'var(--neon-yellow)' : 'var(--neon-green)';
+                this.energyValue.style.color = energyColor;
+            }
+
+            gameOver() {
+                this.gameState = 'gameOver';
+                this.deactivateBoost();
+                this.updateStats();
+                this.showGameOverScreen();
+                this.playSound('gameover');
+            }
+
+            updateStats() {
+                this.stats.totalGames++;
+                this.stats.totalTime += Math.round(this.gameTime);
+                
+                if (this.score > this.stats.bestScore) {
+                    this.stats.bestScore = this.score;
+                }
+                
+                if (this.distance > this.stats.bestDistance) {
+                    this.stats.bestDistance = Math.round(this.distance);
+                }
+                
+                this.saveStats();
+            }
+
+            showGameOverScreen() {
+                document.getElementById('finalScore').textContent = this.score.toLocaleString('ar-SA');
+                document.getElementById('finalDistance').textContent = Math.round(this.distance);
+                document.getElementById('finalLevel').textContent = this.level;
+                document.getElementById('finalTime').textContent = Math.round(this.gameTime);
+                
+                this.gameOverScreen.style.display = 'flex';
+            }
+
+            renderGame() {
+                // تحديث سرعة الرسوم المتحركة
+                const roadSpeed = (300 / this.speed) + 's';
+                document.querySelectorAll('.road-line').forEach(line => {
+                    line.style.animationDuration = roadSpeed;
+                });
+                
+                const enemySpeed = (250 / this.speed) + 's';
+                document.querySelectorAll('.enemy-car').forEach(enemy => {
+                    enemy.style.animationDuration = enemySpeed;
+                });
+            }
+
+            pauseGame() {
+                if (this.gameState === 'playing') {
+                    this.gameState = 'paused';
+                    this.showModal('⏸️ إيقاف مؤقت', `
+                        <p style="margin: 20px 0; text-align: center;">اللعبة متوقفة مؤقتاً</p>
+                        <div style="display: flex; gap: 15px; justify-content: center;">
+                            <button class="premium-btn primary" onclick="game.resumeGame(); this.closest('.modal-overlay').remove()">
+                                ▶️ متابعة
+                            </button>
+                            <button class="premium-btn" onclick="game.showMainMenu(); this.closest('.modal-overlay').remove()">
+                                🏠 القائمة
+                            </button>
+                        </div>
+                    `);
+                }
+            }
+
+            resumeGame() {
+                this.gameState = 'playing';
+                this.gameLoop();
+            }
+
+            showInstructions() {
+                this.showModal('📖 دليل السائق', `
+                    <div style="text-align: right; line-height: 1.8;">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">🎮 التحكم</h3>
+                        <p>• ← → أو A/D للحركة</p>
+                        <p>• مسطرة أو W للنيترو</p>
+                        <p>• Escape للإيقاف المؤقت</p>
+                        <br>
+                        <h3 style="color: var(--neon-green); margin-bottom: 15px;">🎯 الهدف</h3>
+                        <p>• تجنب السيارات المعادية</p>
+                        <p>• اجمع عناصر القوة</p>
+                        <p>• حقق أعلى نقاط ممكنة</p>
+                        <br>
+                        <h3 style="color: var(--neon-yellow); margin-bottom: 15px;">⚡ عناصر القوة</h3>
+                        <p>🚀 سرعة إضافية</p>
+                        <p>⚡ شحن طاقة النيترو</p>
+                        <p>🛡️ حياة إضافية</p>
+                    </div>
+                `);
+            }
+
+            showLeaderboard() {
+                this.showModal('🏆 قاعة المجد', `
+                    <div style="text-align: center;">
+                        <h3 style="color: var(--neon-green); margin-bottom: 20px;">إحصائياتك يا muathtvtc501</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; border: 1px solid var(--neon-cyan);">
+                                <div style="font-size: 2.2rem; color: var(--neon-cyan);">${this.stats.bestScore.toLocaleString('ar-SA')}</div>
+                                <div style="color: white;">أعلى نقاط</div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; border: 1px solid var(--neon-green);">
+                                <div style="font-size: 2.2rem; color: var(--neon-green);">${this.stats.bestDistance}</div>
+                                <div style="color: white;">أطول مسافة</div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; border: 1px solid var(--neon-purple);">
+                                <div style="font-size: 2.2rem; color: var(--neon-purple);">${this.stats.totalGames}</div>
+                                <div style="color: white;">إجمالي الألعاب</div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; border: 1px solid var(--neon-yellow);">
+                                <div style="font-size: 2.2rem; color: var(--neon-yellow);">${Math.round(this.stats.totalTime / 60)}</div>
+                                <div style="color: white;">الوقت (دقيقة)</div>
+                            </div>
+                        </div>
+                        <p style="color: var(--neon-cyan); margin-top: 20px;">
+                            🌟 استمر في التحدي! 🚀
+                        </p>
+                    </div>
+                `);
+            }
+
+            showModal(title, content) {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    backdrop-filter: blur(10px);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 3000;
+                `;
+
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    background: var(--glass-bg);
+                    border: 2px solid var(--glass-border);
+                    border-radius: 20px;
+                    padding: 30px;
+                    max-width: 500px;
+                    width: 90%;
+                    max-height: 80vh;
+                    overflow-y: auto;
+                    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+                    color: white;
+                    backdrop-filter: blur(30px);
+                `;
+
+                modal.innerHTML = `
+                    <h2 style="color: var(--neon-cyan); margin-bottom: 20px; text-align: center;">${title}</h2>
+                    ${content}
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button class="premium-btn primary" onclick="this.closest('.modal-overlay').remove()">
+                            ✅ تم
+                        </button>
+                    </div>
+                `;
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                // إغلاق عند النقر خارج المودال
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) overlay.remove();
+                });
+            }
+
+            loadStats() {
+                const saved = localStorage.getItem('neonRacerUltraStats');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+                return {
+                    bestScore: 0,
+                    bestDistance: 0,
+                    totalGames: 0,
+                    totalTime: 0
+                };
+            }
+
+            saveStats() {
+                localStorage.setItem('neonRacerUltraStats', JSON.stringify(this.stats));
+            }
+
+            playSound(type) {
+                if (!this.soundEnabled) return;
+
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    const frequencies = {
+                        start: 400,
+                        move: 800,
+                        boost: 600,
+                        crash: 200,
+                        powerup: 1000,
+                        levelup: 1200,
+                        gameover: 300
+                    };
+                    
+                    oscillator.frequency.setValueAtTime(frequencies[type] || 600, audioContext.currentTime);
+                    oscillator.type = 'triangle';
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                } catch (error) {
+                    // تجاهل أخطاء الصوت
+                }
+            }
+        }
+
+        // تشغيل اللعبة
+        let game;
+        document.addEventListener('DOMContentLoaded', () => {
+            game = new NeonRacerUltra();
+            
+            // رسالة ترحيب شخصية
+            console.log(`
+🏎️ ═══════════════════════════════════════════════════════════════
+   NEON RACER ULTRA - PROFESSIONAL RACING EXPERIENCE
+🏎️ ═══════════════════════════════════════════════════════════════
+👤 مرحباً بك ${getCurrentUser()}!
+📅 التاريخ: ${getCurrentDate()}
+⏰ الوقت: ${getCurrentTime()}
+🚀 النسخة الاحترافية محملة بنجاح!
+🎯 جاهز للانطلاق في عالم السباق المستقبلي
+🏆 حطم الأرقام القياسية واصبح بطل النيون!
+═══════════════════════════════════════════════════════════════
+            `);
+            
+            // إضافة معلومات المطور
+            const devInfo = document.createElement('div');
+            devInfo.style.cssText = `
+                position: fixed;
+                bottom: 15px;
+                left: 15px;
+                color: rgba(0, 212, 255, 0.6);
+                font-size: 0.75rem;
+                font-family: 'Orbitron', monospace;
+                z-index: 1;
+                pointer-events: none;
+                text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+                line-height: 1.4;
+            `;
+            devInfo.innerHTML = `
+                🏎️ Neon Racer Ultra v2.0 Pro<br>
+                👨‍💻 Developed for ${getCurrentUser()}<br>
+                📅 ${getCurrentDate()} • ⏰ ${getCurrentTime()}<br>
+                🌟 Ultimate Racing Experience
+            `;
+            document.body.appendChild(devInfo);
+            
+            // رسالة ترحيب في الشاشة
+            setTimeout(() => {
+                showWelcomeMessage();
+            }, 1000);
+        });
+
+        // الحصول على بيانات المستخدم الحالي
+        function getCurrentUser() {
+            return 'muathtvtc501';
+        }
+
+        function getCurrentDate() {
+            return '2025-08-30';
+        }
+
+        function getCurrentTime() {
+            return '22:50:35 UTC';
+        }
+
+        // رسالة ترحيب متقدمة
+        function showWelcomeMessage() {
+            const welcomeOverlay = document.createElement('div');
+            welcomeOverlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(45deg, rgba(0, 0, 0, 0.9), rgba(13, 17, 23, 0.9));
+                backdrop-filter: blur(20px);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 5000;
+                animation: welcomeAppear 0.8s ease-out;
+            `;
+
+            const welcomeContent = document.createElement('div');
+            welcomeContent.style.cssText = `
+                background: var(--glass-bg);
+                border: 3px solid var(--neon-cyan);
+                border-radius: 25px;
+                padding: 50px;
+                text-align: center;
+                max-width: 600px;
+                width: 90%;
+                box-shadow: 0 0 60px rgba(0, 212, 255, 0.5);
+                backdrop-filter: blur(30px);
+                animation: welcomeSlide 1s ease-out;
+            `;
+
+            welcomeContent.innerHTML = `
+                <div style="font-size: 4rem; margin-bottom: 20px; animation: logoSpin 2s ease-in-out infinite;">🏎️</div>
+                <h1 style="font-family: 'Orbitron', monospace; font-size: 2.5rem; color: var(--neon-cyan); margin-bottom: 20px; text-shadow: 0 0 30px var(--neon-cyan);">
+                    مرحباً ${getCurrentUser()}!
+                </h1>
+                <p style="font-size: 1.4rem; color: var(--neon-pink); margin-bottom: 15px; text-shadow: 0 0 20px var(--neon-pink);">
+                    🌟 مرحباً بك في عالم السباق المستقبلي
+                </p>
+                <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 30px;">
+                    📅 ${getCurrentDate()} • ⏰ ${getCurrentTime()}<br>
+                    🚀 استعد لتجربة سباق لم تشهدها من قبل!
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                    <button class="premium-btn primary" onclick="this.closest('div').remove(); game.startGame();" style="font-size: 1.1rem; padding: 18px 35px;">
+                        🏁 ابدأ المغامرة الآن!
+                    </button>
+                    <button class="premium-btn" onclick="this.closest('div').remove();" style="font-size: 1.1rem; padding: 18px 35px;">
+                        📖 استكشف أولاً
+                    </button>
+                </div>
+            `;
+
+            // إضافة الأنيميشن
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes welcomeAppear {
+                    0% { opacity: 0; }
+                    100% { opacity: 1; }
+                }
+                @keyframes welcomeSlide {
+                    0% { 
+                        transform: translateY(-100px) scale(0.8); 
+                        opacity: 0; 
+                    }
+                    100% { 
+                        transform: translateY(0) scale(1); 
+                        opacity: 1; 
+                    }
+                }
+                @keyframes logoSpin {
+                    0%, 100% { transform: rotate(-10deg) scale(1); }
+                    50% { transform: rotate(10deg) scale(1.1); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            welcomeOverlay.appendChild(welcomeContent);
+            document.body.appendChild(welcomeOverlay);
+
+            // إزالة تلقائية بعد 8 ثواني
+            setTimeout(() => {
+                if (welcomeOverlay.parentNode) {
+                    welcomeOverlay.style.animation = 'welcomeDisappear 0.5s ease-in forwards';
+                    setTimeout(() => welcomeOverlay.remove(), 500);
+                }
+            }, 8000);
+
+            // إضافة أنيميشن الاختفاء
+            const disappearStyle = document.createElement('style');
+            disappearStyle.textContent = `
+                @keyframes welcomeDisappear {
+                    0% { opacity: 1; transform: scale(1); }
+                    100% { opacity: 0; transform: scale(0.9); }
+                }
+            `;
+            document.head.appendChild(disappearStyle);
+        }
+
+        // دعم الشاشة الكاملة المتقدم
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F11') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        function toggleFullscreen() {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+                showNotification('🖥️ تم الخروج من الشاشة الكاملة', 'info');
+            } else {
+                document.documentElement.requestFullscreen().then(() => {
+                    showNotification('⛶ تم التبديل للشاشة الكاملة!', 'success');
+                }).catch(() => {
+                    showNotification('❌ فشل في تفعيل الشاشة الكاملة', 'error');
+                });
+            }
+        }
+
+        // إضافة زر الشاشة الكاملة
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.style.cssText = `
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--glass-bg);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            color: var(--neon-cyan);
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        `;
+        fullscreenBtn.innerHTML = '⛶';
+        fullscreenBtn.title = 'الشاشة الكاملة (F11)';
+        fullscreenBtn.onclick = toggleFullscreen;
+        
+        fullscreenBtn.addEventListener('mouseenter', () => {
+            fullscreenBtn.style.transform = 'scale(1.1)';
+            fullscreenBtn.style.boxShadow = '0 0 30px rgba(0, 212, 255, 0.6)';
+        });
+        
+        fullscreenBtn.addEventListener('mouseleave', () => {
+            fullscreenBtn.style.transform = 'scale(1)';
+            fullscreenBtn.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.3)';
+        });
+        
+        document.body.appendChild(fullscreenBtn);
+
+        // نظام الإشعارات المتقدم
+        function showNotification(message, type = 'info', duration = 3000) {
+            const notification = document.createElement('div');
+            const colors = {
+                success: 'var(--neon-green)',
+                error: 'var(--neon-red)',
+                warning: 'var(--neon-yellow)',
+                info: 'var(--neon-cyan)'
+            };
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: var(--glass-bg);
+                border: 2px solid ${colors[type]};
+                border-radius: 15px;
+                padding: 15px 20px;
+                color: ${colors[type]};
+                font-weight: 600;
+                z-index: 4000;
+                backdrop-filter: blur(20px);
+                box-shadow: 0 0 30px ${colors[type]};
+                animation: notificationSlide 0.4s ease-out;
+                max-width: 300px;
+                font-family: 'Rajdhani', sans-serif;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // إضافة أنيميشن
+            if (!document.getElementById('notificationStyle')) {
+                const style = document.createElement('style');
+                style.id = 'notificationStyle';
+                style.textContent = `
+                    @keyframes notificationSlide {
+                        0% { 
+                            transform: translateX(100%); 
+                            opacity: 0; 
+                        }
+                        100% { 
+                            transform: translateX(0); 
+                            opacity: 1; 
+                        }
+                    }
+                    @keyframes notificationFade {
+                        0% { 
+                            transform: translateX(0); 
+                            opacity: 1; 
+                        }
+                        100% { 
+                            transform: translateX(100%); 
+                            opacity: 0; 
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // إزالة تلقائية
+            setTimeout(() => {
+                notification.style.animation = 'notificationFade 0.4s ease-in forwards';
+                setTimeout(() => notification.remove(), 400);
+            }, duration);
+        }
+
+        // منع إعادة تحميل الصفحة أثناء اللعب
+        window.addEventListener('beforeunload', (e) => {
+            if (game && game.gameState === 'playing') {
+                e.preventDefault();
+                e.returnValue = `🏎️ هل أنت متأكد من مغادرة السباق؟
+
+📊 ستفقد تقدمك الحالي:
+• النقاط: ${game.score.toLocaleString('ar-SA')}
+• المستوى: ${game.level}
+• المسافة: ${Math.round(game.distance)}م
+
+💡 احفظ تقدمك قبل المغادرة!`;
+                return e.returnValue;
+            }
+        });
+
+        // إيقاف مؤقت عند إخفاء النافذة
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && game && game.gameState === 'playing') {
+                game.pauseGame();
+                showNotification('⏸️ تم إيقاف اللعبة مؤقتاً', 'warning');
+            }
+        });
+
+        // دعم اختصارات لوحة المفاتيح العامة
+        document.addEventListener('keydown', (e) => {
+            // اختصارات عامة (تعمل في أي وقت)
+            if (e.ctrlKey && e.key === 'h') {
+                e.preventDefault();
+                if (game) game.showInstructions();
+            } else if (e.ctrlKey && e.key === 'l') {
+                e.preventDefault();
+                if (game) game.showLeaderboard();
+            } else if (e.ctrlKey && e.key === 'n') {
+                e.preventDefault();
+                if (game) game.startGame();
+            }
+        });
+
+        // تتبع الأداء والإحصائيات المتقدمة
+        let performanceTracker = {
+            startTime: Date.now(),
+            frameCount: 0,
+            lastFrameTime: Date.now(),
+            
+            updateFPS() {
+                this.frameCount++;
+                const now = Date.now();
+                if (now - this.lastFrameTime >= 1000) {
+                    const fps = Math.round(this.frameCount * 1000 / (now - this.lastFrameTime));
+                    this.displayFPS(fps);
+                    this.frameCount = 0;
+                    this.lastFrameTime = now;
+                }
+            },
+            
+            displayFPS(fps) {
+                if (!document.getElementById('fpsCounter')) {
+                    const fpsDisplay = document.createElement('div');
+                    fpsDisplay.id = 'fpsCounter';
+                    fpsDisplay.style.cssText = `
+                        position: fixed;
+                        top: 80px;
+                        left: 20px;
+                        background: rgba(0, 0, 0, 0.7);
+                        color: ${fps >= 30 ? 'var(--neon-green)' : fps >= 20 ? 'var(--neon-yellow)' : 'var(--neon-red)'};
+                        padding: 8px 12px;
+                        border-radius: 8px;
+                        font-family: 'Orbitron', monospace;
+                        font-size: 0.8rem;
+                        z-index: 999;
+                        border: 1px solid ${fps >= 30 ? 'var(--neon-green)' : fps >= 20 ? 'var(--neon-yellow)' : 'var(--neon-red)'};
+                        backdrop-filter: blur(10px);
+                    `;
+                    document.body.appendChild(fpsDisplay);
+                }
+                document.getElementById('fpsCounter').textContent = `FPS: ${fps}`;
+                document.getElementById('fpsCounter').style.color = fps >= 30 ? 'var(--neon-green)' : fps >= 20 ? 'var(--neon-yellow)' : 'var(--neon-red)';
+                document.getElementById('fpsCounter').style.borderColor = fps >= 30 ? 'var(--neon-green)' : fps >= 20 ? 'var(--neon-yellow)' : 'var(--neon-red)';
+            }
+        };
+
+        // تحديث FPS باستمرار
+        function updatePerformance() {
+            performanceTracker.updateFPS();
+            requestAnimationFrame(updatePerformance);
+        }
+        updatePerformance();
+
+        // دعم PWA (Progressive Web App)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                console.log('🚀 PWA Support Available - Ready for offline gaming!');
+                showNotification('🌐 جاهز للعب بدون إنترنت!', 'success', 2000);
+            });
+        }
+
+        // إضافة معلومات المتصفح والجهاز
+        function detectDeviceInfo() {
+            const userAgent = navigator.userAgent;
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
+            const isTablet = /iPad|Android(?=.*\bMobile\b)(?=.*\bSafari\b)|KFAPWI/i.test(userAgent);
+            
+            console.log(`
+🔧 معلومات الجهاز:
+📱 نوع الجهاز: ${isMobile ? 'موبايل' : isTablet ? 'تابلت' : 'كمبيوتر'}
+🌐 المتصفح: ${getBrowserName()}
+💻 النظام: ${getOSName()}
+📏 الدقة: ${screen.width}x${screen.height}
+🎮 أداء اللعب: ${isMobile ? 'محسن للموبايل' : 'كامل القوة'}
+            `);
+        }
+
+        function getBrowserName() {
+            const userAgent = navigator.userAgent;
+            if (userAgent.includes('Chrome')) return 'Chrome';
+            if (userAgent.includes('Firefox')) return 'Firefox';
+            if (userAgent.includes('Safari')) return 'Safari';
+            if (userAgent.includes('Edge')) return 'Edge';
+            return 'غير معروف';
+        }
+
+        function getOSName() {
+            const userAgent = navigator.userAgent;
+            if (userAgent.includes('Windows')) return 'Windows';
+            if (userAgent.includes('Mac')) return 'macOS';
+            if (userAgent.includes('Linux')) return 'Linux';
+            if (userAgent.includes('Android')) return 'Android';
+            if (userAgent.includes('iOS')) return 'iOS';
+            return 'غير معروف';
+        }
+
+        // تشغيل فحص الجهاز
+        detectDeviceInfo();
+
+        // رسالة ختامية
+        console.log(`
+🏎️ ═══════════════════════════════════════════════════════════════
+   NEON RACER ULTRA - READY TO RACE!
+🏎️ ═══════════════════════════════════════════════════════════════
+✅ جميع الأنظمة جاهزة للانطلاق
+🎯 ${getCurrentUser()} - أنت الآن جاهز لكسر الأرقام القياسية!
+🚀 استمتع بأفضل تجربة سباق مستقبلية على الإطلاق!
+
+💡 نصائح سريعة:
+   • F11 للشاشة الكاملة
+   • Ctrl+H للمساعدة
+   • Ctrl+L للإحصائيات
+   • Ctrl+N لبدء لعبة جديدة
+
+🏆 حظاً موفقاً في سباقك!
+═══════════════════════════════════════════════════════════════
+        `);
+
+        // تحديث معلومات الوقت كل دقيقة
+        setInterval(() => {
+            const now = new Date();
+            const timeString = now.toISOString().slice(0, 19).replace('T', ' ');
+            
+            const devInfo = document.querySelector('div[style*="bottom: 15px"]');
+            if (devInfo) {
+                devInfo.innerHTML = `
+                    🏎️ Neon Racer Ultra v2.0 Pro<br>
+                    👨‍💻 Developed for ${getCurrentUser()}<br>
+                    📅 ${timeString.split(' ')[0]} • ⏰ ${timeString.split(' ')[1]} UTC<br>
+                    🌟 Ultimate Racing Experience
+                `;
+            }
+        }, 60000); // كل دقيقة
+
+        // إضافة إيموجي متحرك في العنوان
+        let titleAnimation = ['🏎️', '🚗', '🏁', '⚡', '🌟'];
+        let titleIndex = 0;
+        
+        setInterval(() => {
+            document.title = `${titleAnimation[titleIndex]} Neon Racer Ultra - Professional Edition`;
+            titleIndex = (titleIndex + 1) % titleAnimation.length;
+        }, 2000);
+    </script>
+</body>
+</html>

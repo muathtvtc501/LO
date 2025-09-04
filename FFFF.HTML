@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانر العمل التطوعي المحسن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 25%, #9b59b6 50%, #8e44ad 75%, #6c5ce7 100%);
+            min-height: 100vh;
+        }
+        
+        .volunteer-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        /* زخرفة الورود */
+        .floral-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+        
+        .flower {
+            position: absolute;
+            opacity: 0.4;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .flower:nth-child(1) { top: 10%; right: 10%; font-size: 2rem; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 20%; left: 15%; font-size: 1.5rem; animation-delay: 1s; }
+        .flower:nth-child(3) { bottom: 15%; right: 20%; font-size: 2.5rem; animation-delay: 2s; }
+        .flower:nth-child(4) { bottom: 25%; left: 10%; font-size: 1.8rem; animation-delay: 3s; }
+        .flower:nth-child(5) { top: 50%; right: 5%; font-size: 1.2rem; animation-delay: 4s; }
+        .flower:nth-child(6) { top: 70%; left: 5%; font-size: 2rem; animation-delay: 5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        /* شعارات في الأعلى */
+        .top-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .logo {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 140px;
+        }
+        
+        .ministry-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .ministry-dots {
+            display: grid;
+            grid-template-columns: repeat(4, 10px);
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #26a69a;
+        }
+        
+        .ministry-text {
+            font-size: 16px;
+            color: #26a69a;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .ministry-english {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .vision-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .vision-text {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .vision-2030 {
+            font-size: 36px;
+            color: #333;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .vision-crown {
+            width: 45px;
+            height: 35px;
+            background: radial-gradient(circle, #4CAF50, #2E7D32);
+            margin: 5px auto;
+            position: relative;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .vision-crown::before {
+            content: '🌿';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+        }
+        
+        .vision-arabic {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 2px;
+        }
+        
+        .vision-english {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* بانر الشجرة */
+        .tree-banner {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+            z-index: 5;
+            position: relative;
+        }
+        
+        .volunteer-title {
+            font-size: 2.5rem;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tree-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border: 3px solid #26a69a;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .volunteer-tree {
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
+        
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 45px;
+            background: #8D6E63;
+            border-radius: 8px;
+        }
+        
+        .tree-leaves {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #4CAF50, #2E7D32);
+            border-radius: 50%;
+        }
+        
+        .hand {
+            position: absolute;
+            font-size: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .hand:nth-child(1) { top: 8px; right: 25px; color: #26a69a; animation-delay: 0s; }
+        .hand:nth-child(2) { top: 25px; left: 15px; color: #4CAF50; animation-delay: 0.3s; }
+        .hand:nth-child(3) { top: 40px; right: 8px; color: #66BB6A; animation-delay: 0.6s; }
+        .hand:nth-child(4) { bottom: 55px; left: 12px; color: #81C784; animation-delay: 0.9s; }
+        .hand:nth-child(5) { bottom: 40px; right: 20px; color: #A5D6A7; animation-delay: 1.2s; }
+        .hand:nth-child(6) { top: 55px; left: 30px; color: #C8E6C9; animation-delay: 1.5s; }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        /* خطة العمل التطوعي */
+        .volunteer-plan {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 5;
+            position: relative;
+        }
+        
+        .plan-header {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .plan-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .plan-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .table-container {
+            padding: 20px;
+            overflow-x: auto;
+        }
+        
+        .volunteer-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .volunteer-table th {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .volunteer-table td {
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        
+        .volunteer-table tr:nth-child(even) {
+            background: rgba(255, 107, 157, 0.05);
+        }
+        
+        .volunteer-table tr:hover {
+            background: rgba(255, 107, 157, 0.1);
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+        
+        .field-header {
+            background: linear-gradient(135deg, #6c5ce7, #5f3dc4);
+            color: white;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-weight: bold;
+        }
+        
+        .date-text {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .goal-text {
+            color: #2c3e50;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        .procedure-text {
+            color: #34495e;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        /* توقيعات المسؤولين */
+        .signatures {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+            position: relative;
+        }
+        
+        .signatures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .signature-item {
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .signature-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .signature-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        /* تحسينات للهواتف المحمولة */
+        @media (max-width: 768px) {
+            .top-logos {
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .logo {
+                max-width: 200px;
+                padding: 10px;
+            }
+            
+            .volunteer-title {
+                font-size: 1.8rem;
+            }
+            
+            .tree-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .volunteer-tree {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .plan-title {
+                font-size: 1.4rem;
+            }
+            
+            .plan-subtitle {
+                font-size: 1rem;
+            }
+            
+            .volunteer-table {
+                font-size: 12px;
+            }
+            
+            .volunteer-table th,
+            .volunteer-table td {
+                padding: 8px 4px;
+            }
+            
+            .signatures-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .volunteer-container {
+                padding: 10px;
+            }
+            
+            .tree-banner,
+            .volunteer-plan,
+            .signatures {
+                padding: 15px;
+            }
+            
+            .volunteer-title {
+                font-size: 1.5rem;
+            }
+            
+            .tree-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .plan-title {
+                font-size: 1.2rem;
+            }
+            
+            .volunteer-table {
+                font-size: 10px;
+            }
+            
+            .volunteer-table th,
+            .volunteer-table td {
+                padding: 6px 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="volunteer-container">
+        <!-- زخرفة الورود -->
+        <div class="floral-decoration">
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌻</div>
+            <div class="flower">🌷</div>
+            <div class="flower">🌹</div>
+            <div class="flower">🌼</div>
+        </div>
+        
+        <!-- الشعارات في الأعلى -->
+        <div class="top-logos">
+            <!-- شعار وزارة التعليم -->
+            <div class="logo ministry-logo">
+                <div class="ministry-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="ministry-text">وزارة التعليم</div>
+                <div class="ministry-english">Ministry of Education</div>
+            </div>
+            
+            <!-- شعار رؤية 2030 -->
+            <div class="logo vision-logo">
+                <div class="vision-text">رؤية</div>
+                <div class="vision-2030">2🇸🇦30</div>
+                <div class="vision-crown"></div>
+                <div class="vision-arabic">المملكة العربية السعودية</div>
+                <div class="vision-english">KINGDOM OF SAUDI ARABIA</div>
+            </div>
+        </div>
+        
+        <!-- بانر الشجرة -->
+        <div class="tree-banner">
+            <h1 class="volunteer-title">فمن تطوع خيراً فهو خير له</h1>
+            
+            <div class="tree-container">
+                <div class="volunteer-tree">
+                    <div class="tree-leaves"></div>
+                    <div class="tree-trunk"></div>
+                    
+                    <!-- أيادي المتطوعين -->
+                    <div class="hand">✋</div>
+                    <div class="hand">🤚</div>
+                    <div class="hand">✋</div>
+                    <div class="hand">🤚</div>
+                    <div class="hand">✋</div>
+                    <div class="hand">🤚</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- خطة العمل التطوعي -->
+        <div class="volunteer-plan">
+            <div class="plan-header">
+                <h2 class="plan-title">خطة العمل التطوعي</h2>
+                <p class="plan-subtitle">للفصل الدراسي الأول لعام 1447هـ</p>
+            </div>
+            
+            <div class="table-container">
+                <table class="volunteer-table">
+                    <thead>
+                        <tr>
+                            <th>المجال</th>
+                            <th>مسمى الفرصة</th>
+                            <th>الأهــــــــداف</th>
+                            <th>إجراءات التنفيذ</th>
+                            <th>التنفيذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="field-header">تعليمي</td>
+                            <td>إبداعك سر نجاحك</td>
+                            <td class="goal-text">تنمية قدرات الطالبات في المجال الذي تحبه<br>الاهتمام بمعرفة ميول الطالبات ومجال اهتمامهن</td>
+                            <td class="procedure-text">إتاحة الفرصة للطالبات للإبداع في كل المجالات من رسم وكتابة وتصميم وإلقاء</td>
+                            <td class="date-text">من: 2/8<br>إلى: 7/19<br><br>داخل المدرسة</td>
+                        </tr>
+                        <tr>
+                            <td class="field-header">تعليمي</td>
+                            <td>عقول نيرة</td>
+                            <td class="goal-text">اكتشاف مواهب الطالبات<br>غرس الانتماء الوطني لدى الطالبات<br>تعزيز ثقة الطالبات بأنفسهن<br>استثمار قدرات الطالبات</td>
+                            <td class="procedure-text">المشاركة في جميع المناسبات الوطنية والثقافية والتعليمية</td>
+                            <td class="date-text">من: 2/8<br>إلى: 7/19<br><br>داخل المدرسة</td>
+                        </tr>
+                        <tr>
+                            <td class="field-header">تعليمي</td>
+                            <td>نحلم ونحقق</td>
+                            <td class="goal-text">الاستفادة من خصص الافتان لرفع مستوى الحث على المشاركة في تنفيذ الدروس التفاعلية<br>إكساب الطالبات مهارات التعليم</td>
+                            <td class="procedure-text">تنفيذ ورش تعليمية<br>تصميم أوراق عمل<br>المشاركة في تنفيذ شرح دروس من المنهج<br>تدريب وتحسين مستواهن</td>
+                            <td class="date-text">من: 2/8<br>إلى: 7/19<br><br>داخل المدرسة</td>
+                        </tr>
+                        <tr>
+                            <td class="field-header">صحي</td>
+                            <td>صحتي حياتي</td>
+                            <td class="goal-text">التوعية والإرشاد ونشر ثقافة النظافة الشخصية<br>التوعية بأهمية الاهتمام بالصحة النفسية والجسدية</td>
+                            <td class="procedure-text">المشاركة في البرامج الصحية ودرات وإدارة ورش عمل</td>
+                            <td class="date-text">من: 2/8<br>إلى: 7/19<br><br>داخل المدرسة</td>
+                        </tr>
+                        <tr>
+                            <td class="field-header">بيئي</td>
+                            <td>بيئتي ثروتي</td>
+                            <td class="goal-text">نشر ثقافة الاهتمام بالبيئة المدرسية<br>تنفيذ برامج إذاعية توعوية<br>تصميم فيديوهات عن أهمية المحافظة على الممتلكات المدرسية والمرافق العامة<br>توفير جميع إمكانيات لتحقيق الهدف</td>
+                            <td class="procedure-text">المحافظة على نظافة البيئة المدرسية<br>غرس روح التعاون بين الطالبات لتهيئة بيئة مدرسية صحية<br>المحافظة على الممتلكات المدرسية ونظافة مرافق المدرسة</td>
+                            <td class="date-text">من: 2/8<br>إلى: 7/19<br><br>داخل المدرسة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- توقيعات المسؤولين -->
+        <div class="signatures">
+            <div class="signatures-grid">
+                <div class="signature-item">
+                    <div class="signature-title">مديرة المدرسة</div>
+                    <div class="signature-name">أمنة اللهيبي</div>
+                </div>
+                <div class="signature-item">
+                    <div class="signature-title">وكيلة الشؤون الطلابية</div>
+                    <div class="signature-name">سعدى الحارثي</div>
+                </div>
+                <div class="signature-item">
+                    <div class="signature-title">منسقة العمل التطوعي</div>
+                    <div class="signature-name">أمل المطرفي<br>فاطمة الأزهراني</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

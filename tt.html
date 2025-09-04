@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RX بلوت - الإصدار المميز</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --dark-lighter: #334155;
+            --text-light: #94a3b8;
+            --text-muted: #64748b;
+            --bg-primary: rgba(15, 23, 42, 0.95);
+            --bg-secondary: rgba(30, 41, 59, 0.9);
+            --bg-tertiary: rgba(51, 65, 85, 0.8);
+            --border-color: rgba(148, 163, 184, 0.2);
+            --border-hover: rgba(148, 163, 184, 0.4);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.25);
+            --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.35);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            direction: rtl;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية متحركة محسنة */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        /* شعار RX بلوت المحسن */
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--bg-primary);
+            padding: 20px 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .logo-text {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-subtitle {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* بطاقة الفرق الرئيسية */
+        .teams-card {
+            background: var(--bg-primary);
+            border-radius: 30px;
+            padding: 30px 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .teams-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        /* قسم تخصيص الفرق */
+        .teams-setup {
+            margin-bottom: 25px;
+        }
+
+        .setup-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .team-input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .team-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .team-input {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .team-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+            background: var(--bg-secondary);
+        }
+
+        .team-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* عرض النقاط */
+        .scores-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .team-display {
+            text-align: center;
+            flex: 1;
+        }
+
+        .team-name-display {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            min-height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-score {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            font-family: 'Cairo', sans-serif;
+            line-height: 1;
+        }
+
+        .team-remaining {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .vs-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 25px;
+        }
+
+        .switch-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-secondary);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .switch-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* منطقة إدخال النقاط */
+        .input-section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .input-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .score-inputs {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-field {
+            flex: 1;
+            background: var(--bg-tertiary);
+            border-radius: 18px;
+            padding: 20px 15px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .input-field.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+            background: var(--bg-secondary);
+        }
+
+        .input-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .score-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .score-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        /* أزرار التحكم */
+        .control-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .control-btn {
+            padding: 18px 15px;
+            border: none;
+            border-radius: 18px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .control-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-record {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .btn-undo {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+        }
+
+        .btn-new {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* سجل الجولات المحسن */
+        .history-card {
+            background: var(--bg-primary);
+            border-radius: 25px;
+            padding: 25px;
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-success);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .history-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .round-counter {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .history-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .history-table th {
+            background: var(--bg-tertiary);
+            color: #ffffff;
+            padding: 15px 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .history-table td {
+            background: var(--bg-secondary);
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s ease;
+        }
+
+        .history-table tr:hover td {
+            background: var(--bg-tertiary);
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .winner-tag {
+            background: var(--success);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 20px;
+            font-size: 1.1rem;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* نافذة الفوز الفاخرة */
+        .winner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .cards-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1999;
+        }
+
+        .falling-card {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: cardFall 4s linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes cardFall {
+            from {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .winner-content {
+            background: var(--bg-primary);
+            border-radius: 35px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            border: 3px solid var(--success);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            animation: winnerPop 0.6s ease-out;
+        }
+
+        @keyframes winnerPop {
+            from {
+                transform: scale(0.7) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .winner-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(16, 185, 129, 0.3), transparent);
+            animation: celebrate 3s linear infinite;
+        }
+
+        @keyframes celebrate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .winner-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            animation: bounce 1.5s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .winner-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--success), #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .winner-details {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px 10px;
+            }
+            
+            .team-score {
+                font-size: 3.2rem;
+            }
+            
+            .logo-wrapper {
+                padding: 15px 25px;
+                gap: 15px;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .control-section {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .vs-section {
+                margin: 0 15px;
+            }
+        }
+
+        /* تخصيص شريط التمرير */
+        .history-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .history-content::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+        }
+
+        .history-content::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .history-content::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* رسائل التنبيه */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: 700;
+            z-index: 2001;
+            animation: toastSlide 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .toast.error {
+            background: var(--danger);
+            color: white;
+        }
+
+        .toast.warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        @keyframes toastSlide {
+            from {
+                transform: translateX(-50%) translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="animated-background" id="animatedBg"></div>
+
+    <div class="container">
+        <!-- رأس التطبيق -->
+        <div class="app-header">
+            <div class="logo-wrapper">
+                <div class="logo-icon">RX</div>
+                <div class="logo-text">بلوت</div>
+            </div>
+            <div class="app-subtitle">الإصدار المميز لـ muathtvtc501</div>
+        </div>
+
+        <!-- بطاقة الفرق -->
+        <div class="teams-card">
+            <!-- إعداد أسماء الفرق -->
+            <div class="teams-setup">
+                <div class="setup-title">
+                    <i class="fas fa-users"></i>
+                    أسماء الفرق
+                </div>
+                <div class="team-input-group">
+                    <div class="team-input-wrapper">
+                        <input type="text" class="team-input" id="team1Name" placeholder="معاذ أحمد" maxlength="15">
+                    </div>
+                    <div class="team-input-wrapper">
+                        <input type="text" class="team-input" id="team2Name" placeholder="دق الولد" maxlength="15">
+                    </div>
+                </div>
+            </div>
+
+            <!-- عرض النقاط -->
+            <div class="scores-display">
+                <div class="team-display">
+                    <div class="team-name-display" id="team1NameDisplay">معاذ أحمد</div>
+                    <div class="team-score" id="team1Score">0</div>
+                    <div class="team-remaining">باقي <span id="team1Remaining">152</span></div>
+                </div>
+                
+                <div class="vs-section">
+                    <button class="switch-btn" onclick="switchTeams()" title="تبديل الفرق">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                </div>
+                
+                <div class="team-display">
+                    <div class="team-name-display" id="team2NameDisplay">دق الولد</div>
+                    <div class="team-score" id="team2Score">0</div>
+                    <div class="team-remaining">باقي <span id="team2Remaining">152</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة إدخال النقاط -->
+        <div class="input-section">
+            <div class="input-title">
+                <i class="fas fa-calculator"></i>
+                تسجيل النقاط
+            </div>
+            <div class="score-inputs">
+                <div class="input-field" id="inputField1">
+                    <label class="input-label" id="inputLabel1">معاذ أحمد</label>
+                    <input type="number" class="score-input" id="scoreInput1" placeholder="0" min="0" max="236">
+                </div>
+                <div class="input-field" id="inputField2">
+                    <label class="input-label" id="inputLabel2">دق الولد</label>
+                    <input type="number" class="score-input" id="scoreInput2" placeholder="0" min="0" max="236">
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="control-section">
+            <button class="control-btn btn-record" onclick="recordScore()">
+                <i class="fas fa-plus-circle"></i>
+                تسجيل
+            </button>
+            <button class="control-btn btn-undo" id="undoBtn" onclick="undoLast()" disabled>
+                <i class="fas fa-undo-alt"></i>
+                تراجع
+            </button>
+            <button class="control-btn btn-new" onclick="newGame()">
+                <i class="fas fa-refresh"></i>
+                جديدة
+            </button>
+        </div>
+
+        <!-- سجل الجولات -->
+        <div class="history-card">
+            <div class="history-header">
+                <div class="history-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    سجل الجولات
+                </div>
+                <div class="round-counter">جولة <span id="currentRound">1</span></div>
+            </div>
+            
+            <div class="history-content" id="historyContent">
+                <div class="empty-history">
+                    <div class="empty-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    ابدأ أول جولة لك
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الفوز -->
+    <div class="winner-modal" id="winnerModal">
+        <div class="cards-rain" id="cardsRain"></div>
+        <div class="winner-content">
+            <div class="winner-icon">🏆</div>
+            <div class="winner-title">مبروك الفوز!</div>
+            <div class="winner-details" id="winnerDetails"></div>
+            <button class="control-btn btn-new" onclick="newGame()">
+                <i class="fas fa-play"></i>
+                لعبة جديدة
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // حالة اللعبة
+        let gameState = {
+            team1Score: 0,
+            team2Score: 0,
+            team1Name: 'معاذ أحمد',
+            team2Name: 'دق الولد',
+            history: [],
+            currentRound: 1,
+            maxRounds: 12
+        };
+
+        const TARGET_SCORE = 152;
+        const BALOOT_CARDS = ['♠️A', '♠️K', '♠️Q', '♠️J', '♠️10', '♠️9', '♠️8', '♠️7',
+                             '♥️A', '♥️K', '♥️Q', '♥️J', '♥️10', '♥️9', '♥️8', '♥️7',
+                             '♦️A', '♦️K', '♦️Q', '♦️J', '♦️10', '♦️9', '♦️8', '♦️7',
+                             '♣️A', '♣️K', '♣️Q', '♣️J', '♣️10', '♣️9', '♣️8', '♣️7'];
+
+        // تهيئة التطبيق
+        function initApp() {
+            createFloatingElements();
+            loadGameState();
+            updateDisplay();
+            updateHistory();
+            setupEventListeners();
+        }
+
+        // إنشاء العناصر الطائرة
+        function createFloatingElements() {
+            const bg = document.getElementById('animatedBg');
+            
+            setInterval(() => {
+                if (document.querySelectorAll('.floating-element').length < 6) {
+                    const element = document.createElement('div');
+                    element.className = 'floating-element';
+                    element.textContent = BALOOT_CARDS[Math.floor(Math.random() * BALOOT_CARDS.length)];
+                    element.style.left = Math.random() * 100 + '%';
+                    element.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    element.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                    bg.appendChild(element);
+                    
+                    setTimeout(() => {
+                        if (element.parentNode) {
+                            element.parentNode.removeChild(element);
+                        }
+                    }, 25000);
+                }
+            }, 4000);
+        }
+
+        // تحديث أسماء الفرق
+        function updateTeamNames() {
+            const team1Name = document.getElementById('team1Name').value.trim() || 'معاذ أحمد';
+            const team2Name = document.getElementById('team2Name').value.trim() || 'دق الولد';
+            
+            gameState.team1Name = team1Name;
+            gameState.team2Name = team2Name;
+            
+            // تحديث العرض
+            document.getElementById('team1NameDisplay').textContent = team1Name;
+            document.getElementById('team2NameDisplay').textContent = team2Name;
+            document.getElementById('inputLabel1').textContent = team1Name;
+            document.getElementById('inputLabel2').textContent = team2Name;
+            
+            saveGameState();
+        }
+
+        // تبديل الفرق
+        function switchTeams() {
+            [gameState.team1Score, gameState.team2Score] = [gameState.team2Score, gameState.team1Score];
+            [gameState.team1Name, gameState.team2Name] = [gameState.team2Name, gameState.team1Name];
+            
+            // تحديث حقول الإدخال
+            document.getElementById('team1Name').value = gameState.team1Name;
+            document.getElementById('team2Name').value = gameState.team2Name;
+            
+            updateDisplay();
+            saveGameState();
+            showToast('تم تبديل الفرق بنجاح', 'success');
+        }
+
+        // تسجيل النقاط
+        function recordScore() {
+            const score1 = parseInt(document.getElementById('scoreInput1').value) || 0;
+            const score2 = parseInt(document.getElementById('scoreInput2').value) || 0;
+
+            // التحقق من الإدخال
+            if (score1 === 0 && score2 === 0) {
+                showToast('يرجى إدخال نقاط للتسجيل', 'warning');
+                return;
+            }
+
+            if (score1 > 0 && score2 > 0) {
+                showToast('لا يمكن تسجيل نقاط للفريقين معاً', 'error');
+                return;
+            }
+
+            if (score1 > 236 || score2 > 236) {
+                showToast('النقاط لا يمكن أن تزيد عن 236', 'error');
+                return;
+            }
+
+            // التحقق من الحد الأقصى للجولات
+            if (gameState.history.length >= gameState.maxRounds) {
+                showToast(`تم الوصول للحد الأقصى ${gameState.maxRounds} جولة`, 'warning');
+                return;
+            }
+
+            // تحديث أسماء الفرق قبل التسجيل
+            updateTeamNames();
+
+            // تسجيل النقاط
+            gameState.team1Score += score1;
+            gameState.team2Score += score2;
+
+            // حفظ في التاريخ
+            gameState.history.push({
+                round: gameState.currentRound,
+                team1: score1,
+                team2: score2,
+                team1Total: gameState.team1Score,
+                team2Total: gameState.team2Score,
+                team1Name: gameState.team1Name,
+                team2Name: gameState.team2Name,
+                winner: score1 > score2 ? gameState.team1Name : (score2 > score1 ? gameState.team2Name : 'تعادل'),
+                timestamp: new Date().toLocaleString('ar-SA')
+            });
+
+            // تنظيف الحقول
+            document.getElementById('scoreInput1').value = '';
+            document.getElementById('scoreInput2').value = '';
+            
+            gameState.currentRound++;
+            
+            updateDisplay();
+            updateHistory();
+            checkWinner();
+            saveGameState();
+            
+            // تمكين زر التراجع
+            document.getElementById('undoBtn').disabled = false;
+
+            // تأثير بصري
+            document.querySelector('.teams-card').style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                document.querySelector('.teams-card').style.transform = 'scale(1)';
+            }, 200);
+
+            showToast('تم تسجيل النقاط بنجاح', 'success');
+        }
+
+        // تحديث العرض
+        function updateDisplay() {
+            document.getElementById('team1Score').textContent = gameState.team1Score;
+            document.getElementById('team2Score').textContent = gameState.team2Score;
+            document.getElementById('team1Remaining').textContent = Math.max(0, TARGET_SCORE - gameState.team1Score);
+            document.getElementById('team2Remaining').textContent = Math.max(0, TARGET_SCORE - gameState.team2Score);
+            document.getElementById('currentRound').textContent = gameState.currentRound;
+            
+            // تحديث أسماء الفرق
+            document.getElementById('team1NameDisplay').textContent = gameState.team1Name;
+            document.getElementById('team2NameDisplay').textContent = gameState.team2Name;
+            document.getElementById('inputLabel1').textContent = gameState.team1Name;
+            document.getElementById('inputLabel2').textContent = gameState.team2Name;
+            document.getElementById('team1Name').value = gameState.team1Name;
+            document.getElementById('team2Name').value = gameState.team2Name;
+        }
+
+        // تحديث التاريخ
+        function updateHistory() {
+            const historyContent = document.getElementById('historyContent');
+            
+            if (gameState.history.length === 0) {
+                historyContent.innerHTML = `
+                    <div class="empty-history">
+                        <div class="empty-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        ابدأ أول جولة لك
+                    </div>
+                `;
+                return;
+            }
+
+            const tableHtml = `
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>الجولة</th>
+                            <th>${gameState.team2Name}</th>
+                            <th>${gameState.team1Name}</th>
+                            <th>الفائز</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${gameState.history.slice().reverse().map(round => `
+                            <tr>
+                                <td>${round.round}</td>
+                                <td>${round.team2}</td>
+                                <td>${round.team1}</td>
+                                <td>${round.winner !== 'تعادل' ? `<span class="winner-tag">${round.winner}</span>` : round.winner}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            historyContent.innerHTML = tableHtml;
+        }
+
+        // فحص الفائز
+        function checkWinner() {
+            if (gameState.team1Score >= TARGET_SCORE || gameState.team2Score >= TARGET_SCORE) {
+                let winner, winnerScore, loserScore;
+                
+                if (gameState.team1Score >= gameState.team2Score) {
+                    winner = gameState.team1Name;
+                    winnerScore = gameState.team1Score;
+                    loserScore = gameState.team2Score;
+                } else {
+                    winner = gameState.team2Name;
+                    winnerScore = gameState.team2Score;
+                    loserScore = gameState.team1Score;
+                }
+
+                document.getElementById('winnerDetails').innerHTML = `
+                    فاز فريق <strong>${winner}</strong><br>
+                    النتيجة النهائية: ${winnerScore} - ${loserScore}<br>
+                    عدد الجولات: ${gameState.currentRound - 1}/${gameState.maxRounds}<br>
+                    <small style="color: var(--text-light)">بتاريخ: ${new Date().toLocaleDateString('ar-SA')}</small>
+                `;
+                
+                showWinnerModal();
+                startCardsRain();
+            }
+        }
+
+        // عرض نافذة الفائز
+        function showWinnerModal() {
+            document.getElementById('winnerModal').style.display = 'flex';
+        }
+
+        // مطر البطاقات
+        function startCardsRain() {
+            const cardsRain = document.getElementById('cardsRain');
+            cardsRain.innerHTML = '';
+            
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const card = document.createElement('div');
+                    card.className = 'falling-card';
+                    card.textContent = BALOOT_CARDS[Math.floor(Math.random() * BALOOT_CARDS.length)];
+                    card.style.left = Math.random() * 100 + '%';
+                    card.style.animationDelay = Math.random() * 2 + 's';
+                    card.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    cardsRain.appendChild(card);
+                    
+                    setTimeout(() => {
+                        if (card.parentNode) {
+                            card.parentNode.removeChild(card);
+                        }
+                    }, 6000);
+                }, i * 80);
+            }
+        }
+
+        // تراجع عن آخر خطوة
+        function undoLast() {
+            if (gameState.history.length === 0) return;
+
+            const lastRound = gameState.history.pop();
+            gameState.currentRound--;
+
+            // استرجاع النقاط
+            if (gameState.history.length > 0) {
+                const prevRound = gameState.history[gameState.history.length - 1];
+                gameState.team1Score = prevRound.team1Total;
+                gameState.team2Score = prevRound.team2Total;
+            } else {
+                gameState.team1Score = 0;
+                gameState.team2Score = 0;
+            }
+
+            updateDisplay();
+            updateHistory();
+            saveGameState();
+
+            // تعطيل زر التراجع إذا لم تعد هناك جولات
+            if (gameState.history.length === 0) {
+                document.getElementById('undoBtn').disabled = true;
+            }
+
+            // إخفاء نافذة الفائز
+            document.getElementById('winnerModal').style.display = 'none';
+
+            showToast('تم التراجع بنجاح', 'success');
+        }
+
+        // لعبة جديدة
+        function newGame() {
+            // حفظ أسماء الفرق
+            const team1Name = gameState.team1Name;
+            const team2Name = gameState.team2Name;
+
+            gameState = {
+                team1Score: 0,
+                team2Score: 0,
+                team1Name: team1Name,
+                team2Name: team2Name,
+                history: [],
+                currentRound: 1,
+                maxRounds: 12
+            };
+
+            document.getElementById('scoreInput1').value = '';
+            document.getElementById('scoreInput2').value = '';
+            document.getElementById('undoBtn').disabled = true;
+            document.getElementById('winnerModal').style.display = 'none';
+
+            updateDisplay();
+            updateHistory();
+            saveGameState();
+
+            showToast('تم بدء لعبة جديدة', 'success');
+        }
+
+        // حفظ حالة اللعبة
+        function saveGameState() {
+            localStorage.setItem('rxBalootPremium', JSON.stringify(gameState));
+        }
+
+        // تحميل حالة اللعبة
+        function loadGameState() {
+            const saved = localStorage.getItem('rxBalootPremium');
+            if (saved) {
+                gameState = { ...gameState, ...JSON.parse(saved) };
+                if (gameState.history.length > 0) {
+                    document.getElementById('undoBtn').disabled = false;
+                }
+            }
+        }
+
+        // إظهار رسائل التنبيه
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // تحديث أسماء الفرق عند التغيير
+            document.getElementById('team1Name').addEventListener('input', updateTeamNames);
+            document.getElementById('team2Name').addEventListener('input', updateTeamNames);
+
+            // تفعيل حقول الإدخال
+            document.getElementById('scoreInput1').addEventListener('focus', () => {
+                document.getElementById('inputField1').classList.add('active');
+                document.getElementById('inputField2').classList.remove('active');
+            });
+
+            document.getElementById('scoreInput2').addEventListener('focus', () => {
+                document.getElementById('inputField2').classList.add('active');
+                document.getElementById('inputField1').classList.remove('active');
+            });
+
+            // أحداث لوحة المفاتيح
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    recordScore();
+                }
+                
+                if (event.key === 'Escape') {
+                    document.getElementById('winnerModal').style.display = 'none';
+                }
+
+                // اختصارات
+                if (event.ctrlKey || event.metaKey) {
+                    switch(event.key) {
+                        case 'z':
+                            event.preventDefault();
+                            undoLast();
+                            break;
+                        case 'n':
+                            event.preventDefault();
+                            newGame();
+                            break;
+                    }
+                }
+            });
+        }
+
+        // تشغيل التطبيق
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

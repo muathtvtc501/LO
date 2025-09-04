@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الموظفين - برنامج الولاء المتطور</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4338ca;
+            --primary-light: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --surface: #475569;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-ar);
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        [lang="en"] {
+            font-family: var(--font-en);
+            direction: ltr;
+        }
+        
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 450px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header Controls */
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .lang-toggle {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+        }
+        
+        .lang-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .theme-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            border: none;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1) rotate(180deg);
+        }
+        
+        /* Auth Card */
+        .auth-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--success));
+        }
+        
+        /* Header */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .auth-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .auth-subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .timestamp {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: monospace;
+            opacity: 0.7;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            padding: 6px;
+            margin-bottom: 30px;
+            gap: 6px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        .tab:not(.active):hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+        
+        /* Forms */
+        .form {
+            display: none;
+        }
+        
+        .form.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary);
+            background: var(--bg-tertiary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        [lang="en"] .input-icon {
+            right: auto;
+            left: 20px;
+        }
+        
+        .input-icon:hover {
+            color: var(--primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDEyIDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xIDFMNiA2TDExIDEiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+");
+            background-repeat: no-repeat;
+            background-position: left 20px center;
+            padding-left: 50px;
+        }
+        
+        [lang="en"] .select {
+            background-position: right 20px center;
+            padding-left: 20px;
+            padding-right: 50px;
+        }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .checkbox {
+            position: relative;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .checkbox input {
+            opacity: 0;
+            position: absolute;
+            cursor: pointer;
+        }
+        
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox input:checked ~ .checkmark {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .checkmark::after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        .checkbox input:checked ~ .checkmark::after {
+            display: block;
+        }
+        
+        .checkbox-label {
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Loading */
+        .loading {
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .alert-info {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--info);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        
+        /* Progress */
+        .progress {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Status */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-approved {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .auth-card {
+                padding: 30px 25px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .tab {
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+            
+            .header-controls {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+        }
+        
+        /* Focus styles */
+        .btn:focus,
+        .form-input:focus,
+        .tab:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* Animations */
+        .auth-card {
+            animation: slideUp 0.6s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <!-- Header Controls -->
+        <div class="header-controls">
+            <div class="lang-toggle">
+                <button class="lang-btn active" onclick="setLanguage('ar')" id="langAr">عربي</button>
+                <button class="lang-btn" onclick="setLanguage('en')" id="langEn">English</button>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        
+        <!-- Auth Card -->
+        <div class="auth-card">
+            <!-- Header -->
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h1 class="auth-title" data-ar="نظام الموظفين" data-en="Employee System">نظام الموظفين</h1>
+                <p class="auth-subtitle" data-ar="منصة إدارة الموظفين المتطورة" data-en="Advanced Employee Management">منصة إدارة الموظفين المتطورة</p>
+                <p class="timestamp" id="timestamp">2025-08-30 06:45:03 UTC</p>
+            </div>
+            
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+            
+            <!-- Progress -->
+            <div class="progress" id="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('login')" data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</button>
+                <button class="tab" onclick="showTab('register')" data-ar="إنشاء حساب" data-en="Register">إنشاء حساب</button>
+                <button class="tab" onclick="showTab('forgot')" data-ar="نسيت كلمة المرور" data-en="Forgot">نسيت كلمة المرور</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="form active" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-id-badge"></i>
+                        <span data-ar="رقم الموظف" data-en="Employee ID">رقم الموظف</span>
+                    </label>
+                    <input type="text" class="form-input" id="loginEmployeeId" 
+                           data-ar-placeholder="أدخل رقم الموظف" 
+                           data-en-placeholder="Enter Employee ID"
+                           placeholder="أدخل رقم الموظف" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i>
+                        <span data-ar="كلمة المرور" data-en="Password">كلمة المرور</span>
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-input" id="loginPassword" 
+                               data-ar-placeholder="أدخل كلمة المرور" 
+                               data-en-placeholder="Enter Password"
+                               placeholder="أدخل كلمة المرور" required>
+                        <i class="fas fa-eye input-icon" onclick="togglePassword('loginPassword', this)"></i>
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                    </label>
+                    <span class="checkbox-label" data-ar="تذكرني" data-en="Remember Me">تذكرني</span>
+                </div>
+                
+                <button type="submit" class="btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</span>
+                    <div class="loading hidden" id="loginLoading"></div>
+                </button>
+            </form>
+            
+            <!-- Register Form -->
+            <form class="form" id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i>
+                        <span data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</span>
+                    </label>
+                    <input type="text" class="form-input" id="registerName" 
+                           data-ar-placeholder="أدخل الاسم الكامل" 
+                           data-en-placeholder="Enter Full Name"
+                           placeholder="أدخل الاسم الكامل" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        <span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" class="form-input" id="registerEmail" 
+                           data-ar-placeholder="أدخل البريد الإلكتروني" 
+                           data-en-placeholder="Enter Email"
+                           placeholder="أدخل البريد الإلكتروني" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-building"></i>
+                        <span data-ar="القسم" data-en="Department">القسم</span>
+                    </label>
+                    <select class="form-input select" id="registerDepartment" required>
+                        <option value="" data-ar="اختر القسم" data-en="Select Department">اختر القسم</option>
+                        <option value="hr" data-ar="الموارد البشرية" data-en="Human Resources">الموارد البشرية</option>
+                        <option value="it" data-ar="تقنية المعلومات" data-en="IT">تقنية المعلومات</option>
+                        <option value="finance" data-ar="المالية" data-en="Finance">المالية</option>
+                        <option value="marketing" data-ar="التسويق" data-en="Marketing">التسويق</option>
+                        <option value="sales" data-ar="المبيعات" data-en="Sales">المبيعات</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user-tag"></i>
+                        <span data-ar="المسمى الوظيفي" data-en="Job Title">المسمى الوظيفي</span>
+                    </label>
+                    <input type="text" class="form-input" id="registerJobTitle" 
+                           data-ar-placeholder="أدخل المسمى الوظيفي" 
+                           data-en-placeholder="Enter Job Title"
+                           placeholder="أدخل المسمى الوظيفي" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i>
+                        <span data-ar="كلمة المرور" data-en="Password">كلمة المرور</span>
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-input" id="registerPassword" 
+                               data-ar-placeholder="كلمة مرور قوية (8 أحرف على الأقل)" 
+                               data-en-placeholder="Strong password (8+ characters)"
+                               placeholder="كلمة مرور قوية (8 أحرف على الأقل)" required minlength="8">
+                        <i class="fas fa-eye input-icon" onclick="togglePassword('registerPassword', this)"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i>
+                        <span data-ar="تأكيد كلمة المرور" data-en="Confirm Password">تأكيد كلمة المرور</span>
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-input" id="confirmPassword" 
+                               data-ar-placeholder="أعد إدخال كلمة المرور" 
+                               data-en-placeholder="Re-enter password"
+                               placeholder="أعد إدخال كلمة المرور" required minlength="8">
+                        <i class="fas fa-eye input-icon" onclick="togglePassword('confirmPassword', this)"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn" id="registerBtn">
+                    <i class="fas fa-user-plus"></i>
+                    <span data-ar="إنشاء حساب" data-en="Create Account">إنشاء حساب</span>
+                    <div class="loading hidden" id="registerLoading"></div>
+                </button>
+            </form>
+            
+            <!-- Forgot Password Form -->
+            <form class="form" id="forgotForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-id-badge"></i>
+                        <span data-ar="رقم الموظف" data-en="Employee ID">رقم الموظف</span>
+                    </label>
+                    <input type="text" class="form-input" id="forgotEmployeeId" 
+                           data-ar-placeholder="أدخل رقم الموظف" 
+                           data-en-placeholder="Enter Employee ID"
+                           placeholder="أدخل رقم الموظف" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        <span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" class="form-input" id="forgotEmail" 
+                           data-ar-placeholder="أدخل البريد الإلكتروني المسجل" 
+                           data-en-placeholder="Enter registered email"
+                           placeholder="أدخل البريد الإلكتروني المسجل" required>
+                </div>
+                
+                <button type="submit" class="btn" id="forgotBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-ar="إرسال رابط الاستعادة" data-en="Send Reset Link">إرسال رابط الاستعادة</span>
+                    <div class="loading hidden" id="forgotLoading"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Current Date and Time: 2025-08-30 06:45:03 UTC
+        // Current User Login: muathtvtc501
+        
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCPv9StT4XOxI01DctWo_tlHqUbs9-PHJo",
+            authDomain: "noqati-18ea4.firebaseapp.com",
+            projectId: "noqati-18ea4",
+            storageBucket: "noqati-18ea4.firebasestorage.app",
+            messagingSenderId: "740136944053",
+            appId: "1:740136944053:web:ca7db762ad2754c8fd19fc",
+            measurementId: "G-0Q3CZG1XGK"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Global Variables
+        let currentLang = 'ar';
+        let currentTheme = 'dark';
+        let loginAttempts = 0;
+        const maxAttempts = 5;
+        let isLocked = false;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Employee Auth System Starting...');
+            console.log('📅 Date: 2025-08-30 06:45:03 UTC');
+            console.log('👤 User: muathtvtc501');
+            
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Auto-detect language and theme
+            detectSystemPreferences();
+            
+            // Update timestamp
+            updateTimestamp();
+            setInterval(updateTimestamp, 1000);
+            
+            // Initialize forms
+            initializeForms();
+            
+            // Load saved data
+            loadSavedData();
+            
+            // Check lockout status
+            checkLockoutStatus();
+            
+            showAlert('info', 
+                currentLang === 'ar' ? 'مرحباً بك' : 'Welcome',
+                currentLang === 'ar' ? 'نظام الموظفين جاهز للاستخدام' : 'Employee system ready'
+            );
+        }
+
+        // Language Management
+        function detectSystemPreferences() {
+            // Detect system language
+            const browserLang = navigator.language;
+            const savedLang = localStorage.getItem('employee_language');
+            setLanguage(savedLang || (browserLang.startsWith('ar') ? 'ar' : 'en'));
+            
+            // Detect system theme
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedTheme = localStorage.getItem('employee_theme');
+            setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.body.setAttribute('lang', lang);
+            
+            // Update text content
+            document.querySelectorAll('[data-ar], [data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.textContent = text;
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-ar-placeholder], [data-en-placeholder]').forEach(el => {
+                const placeholder = el.getAttribute(`data-${lang}-placeholder`);
+                if (placeholder) el.placeholder = placeholder;
+            });
+            
+            // Update select options
+            document.querySelectorAll('option[data-ar], option[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.textContent = text;
+            });
+            
+            // Update active button
+            document.getElementById('langAr').classList.toggle('active', lang === 'ar');
+            document.getElementById('langEn').classList.toggle('active', lang === 'en');
+            
+            localStorage.setItem('employee_language', lang);
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            
+            const icon = document.querySelector('#themeBtn i');
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            
+            localStorage.setItem('employee_theme', theme);
+        }
+
+        function toggleTheme() {
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+
+        // Tab Management
+        function showTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach((tab, index) => {
+                tab.classList.toggle('active', 
+                    (tabName === 'login' && index === 0) ||
+                    (tabName === 'register' && index === 1) ||
+                    (tabName === 'forgot' && index === 2)
+                );
+            });
+            
+            // Update forms
+            document.querySelectorAll('.form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            const targetForm = document.getElementById(tabName + 'Form');
+            if (targetForm) {
+                targetForm.classList.add('active');
+            }
+            
+            clearAlerts();
+        }
+
+        // Form Handlers
+        function initializeForms() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            
+            // Forgot form
+            document.getElementById('forgotForm').addEventListener('submit', handleForgot);
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            if (isLocked) {
+                showAlert('error', 
+                    currentLang === 'ar' ? 'الحساب مقفل' : 'Account Locked',
+                    currentLang === 'ar' ? 'تم قفل النظام مؤقتاً' : 'System temporarily locked'
+                );
+                return;
+            }
+            
+            const employeeId = document.getElementById('loginEmployeeId').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            if (!employeeId || !password) {
+                showAlert('error', 
+                    currentLang === 'ar' ? 'بيانات مطلوبة' : 'Required Fields',
+                    currentLang === 'ar' ? 'يرجى ملء جميع الحقول' : 'Please fill all fields'
+                );
+                return;
+            }
+            
+            setLoading('loginBtn', true);
+            showProgress(25);
+            
+            try {
+                // Check employee in Firestore
+                const employeeDoc = await db.collection('employees').doc(employeeId).get();
+                
+                if (!employeeDoc.exists) {
+                    throw new Error(currentLang === 'ar' ? 'رقم الموظف غير موجود' : 'Employee ID not found');
+                }
+                
+                const employeeData = employeeDoc.data();
+                
+                if (employeeData.status !== 'approved') {
+                    const statusMsg = {
+                        'pending': currentLang === 'ar' ? 'في انتظار موافقة المدير' : 'Pending admin approval',
+                        'rejected': currentLang === 'ar' ? 'تم رفض الطلب' : 'Request rejected'
+                    };
+                    throw new Error(statusMsg[employeeData.status] || 'Account not approved');
+                }
+                
+                showProgress(50);
+                
+                // Sign in with Firebase Auth
+                await auth.signInWithEmailAndPassword(employeeData.email, password);
+                
+                showProgress(75);
+                
+                // Set persistence based on remember me
+                if (rememberMe) {
+                    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+                    localStorage.setItem('employee_remember', employeeId);
+                } else {
+                    await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+                }
+                
+                // Update last login
+                await db.collection('employees').doc(employeeId).update({
+                    lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+                    loginCount: firebase.firestore.FieldValue.increment(1)
+                });
+                
+                showProgress(100);
+                
+                // Reset login attempts
+                resetLoginAttempts();
+                
+                showAlert('success', 
+                    currentLang === 'ar' ? 'تم تسجيل الدخول' : 'Login Successful',
+                    currentLang === 'ar' ? `مرحباً ${employeeData.fullName}` : `Welcome ${employeeData.fullName}`
+                );
+                
+                // Redirect based on role
+                setTimeout(() => {
+                    const redirects = {
+                        'admin': '/admin-dashboard.html',
+                        'hr_manager': '/hr-dashboard.html',
+                        'manager': '/manager-dashboard.html',
+                        'employee': '/employee-dashboard.html'
+                    };
+                    window.location.href = redirects[employeeData.role] || '/employee-dashboard.html';
+                }, 1500);
+                
+            } catch (error) {
+                incrementLoginAttempts();
+                console.error('Login error:', error);
+                showAlert('error', 
+                    currentLang === 'ar' ? 'خطأ في تسجيل الدخول' : 'Login Error',
+                    error.message
+                );
+            } finally {
+                setLoading('loginBtn', false);
+                hideProgress();
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const department = document.getElementById('registerDepartment').value;
+            const jobTitle = document.getElementById('registerJobTitle').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!name || !email || !department || !jobTitle || !password || !confirmPassword) {
+                showAlert('error', 
+                    currentLang === 'ar' ? 'بيانات ناقصة' : 'Missing Fields',
+                    currentLang === 'ar' ? 'يرجى ملء جميع الحقول' : 'Please fill all fields'
+                );
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert('error', 
+                    currentLang === 'ar' ? 'كلمات المرور غير متطابقة' : 'Password Mismatch',
+                    currentLang === 'ar' ? 'كلمات المرور غير متطابقة' : 'Passwords do not match'
+                );
+                return;
+            }
+            
+            if (password.length < 8) {
+                showAlert('error', 
+                    currentLang === 'ar' ? 'كلمة مرور ضعيفة' : 'Weak Password',
+                    currentLang === 'ar' ? 'كلمة المرور يجب أن تكون 8 أحرف على الأقل' : 'Password must be at least 8 characters'
+                );
+                return;
+            }
+            
+            setLoading('registerBtn', true);
+            showProgress(25);
+            
+            try {
+                // Generate employee ID
+                const employeeId = await generateEmployeeId();
+                
+                showProgress(50);
+                
+                // Create Firebase Auth user
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                showProgress(75);
+                
+                // Send email verification
+                await user.sendEmailVerification();
+                
+                // Store employee data
+                await db.collection('employees').doc(employeeId).set({
+                    uid: user.uid,
+                    employeeId: employeeId,
+                    fullName: name,
+                    email: email,
+                    department: department,
+                    jobTitle: jobTitle,
+                    role: 'employee',
+                    status: 'pending',
+                    emailVerified: false,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    loginCount: 0,
+                    permissions: ['basic']
+                });
+                
+                // Create admin notification
+                await db.collection('adminNotifications').add({
+                    type: 'new_employee_registration',
+                    employeeId: employeeId,
+                    employeeData: {
+                        fullName: name,
+                        email: email,
+                        department: department,
+                        jobTitle: jobTitle
+                    },
+                    status: 'pending',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                showProgress(100);
+                
+                showAlert('success', 
+                    currentLang === 'ar' ? 'تم إنشاء الحساب' : 'Account Created',
+                    currentLang === 'ar' ? 'تم إرسال رابط التحقق لبريدك. رقم الموظف: ' + employeeId : 'Verification email sent. Employee ID: ' + employeeId
+                );
+                
+                // Clear form and switch to login
+                document.getElementById('registerForm').reset();
+                setTimeout(() => showTab('login'), 2000);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                let errorMsg = error.message;
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMsg = currentLang === 'ar' ? 'البريد الإلكتروني مستخدم مسبقاً' : 'Email already in use';
+                }
+                showAlert('error', 
+                    currentLang === 'ar' ? 'خطأ في إنشاء الحساب' : 'Registration Error',
+                    errorMsg
+                );
+            } finally {
+                setLoading('registerBtn', false);
+                hideProgress();
+            }
+        }
+
+        async function handleForgot(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById('forgotEmployeeId').value.trim();
+            const email = document.getElementById('forgotEmail').value.trim();
+            
+            if (!employeeId || !email) {
+                showAlert('error', 
+                    currentLang === 'ar' ? 'بيانات مطلوبة' : 'Required Fields',
+                    currentLang === 'ar' ? 'يرجى إدخال رقم الموظف والبريد الإلكتروني' : 'Please enter employee ID and email'
+                );
+                return;
+            }
+            
+            setLoading('forgotBtn', true);
+            showProgress(50);
+            
+            try {
+                // Verify employee ID and email match
+                const employeeDoc = await db.collection('employees').doc(employeeId).get();
+                
+                if (!employeeDoc.exists || employeeDoc.data().email !== email) {
+                    throw new Error(currentLang === 'ar' ? 'بيانات غير صحيحة' : 'Invalid credentials');
+                }
+                
+                // Send password reset email
+                await auth.sendPasswordResetEmail(email);
+                
+                showProgress(100);
+                
+                showAlert('success', 
+                    currentLang === 'ar' ? 'تم إرسال الرابط' : 'Link Sent',
+                    currentLang === 'ar' ? 'تم إرسال رابط إعادة تعيين كلمة المرور لبريدك' : 'Password reset link sent to your email'
+                );
+                
+                document.getElementById('forgotForm').reset();
+                
+            } catch (error) {
+                console.error('Forgot password error:', error);
+                showAlert('error', 
+                    currentLang === 'ar' ? 'خطأ في إرسال الرابط' : 'Error Sending Link',
+                    error.message
+                );
+            } finally {
+                setLoading('forgotBtn', false);
+                hideProgress();
+            }
+        }
+
+        // Helper Functions
+        async function generateEmployeeId() {
+            const prefix = 'EMP';
+            const timestamp = Date.now().toString().slice(-6);
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `${prefix}${timestamp}${random}`;
+        }
+
+        function incrementLoginAttempts() {
+            loginAttempts++;
+            localStorage.setItem('employee_attempts', loginAttempts.toString());
+            localStorage.setItem('employee_lastAttempt', Date.now().toString());
+            
+            if (loginAttempts >= maxAttempts) {
+                isLocked = true;
+                const lockTime = Date.now() + (15 * 60 * 1000); // 15 minutes
+                localStorage.setItem('employee_lockUntil', lockTime.toString());
+                
+                showAlert('warning', 
+                    currentLang === 'ar' ? 'تم قفل النظام' : 'System Locked',
+                    currentLang === 'ar' ? 'تم قفل النظام لمدة 15 دقيقة' : 'System locked for 15 minutes'
+                );
+            } else {
+                const remaining = maxAttempts - loginAttempts;
+                showAlert('warning', 
+                    currentLang === 'ar' ? 'محاولة خاطئة' : 'Failed Attempt',
+                    currentLang === 'ar' ? `متبقي ${remaining} محاولات` : `${remaining} attempts remaining`
+                );
+            }
+        }
+
+        function resetLoginAttempts() {
+            loginAttempts = 0;
+            isLocked = false;
+            localStorage.removeItem('employee_attempts');
+            localStorage.removeItem('employee_lastAttempt');
+            localStorage.removeItem('employee_lockUntil');
+        }
+
+        function checkLockoutStatus() {
+            const attempts = localStorage.getItem('employee_attempts');
+            const lockUntil = localStorage.getItem('employee_lockUntil');
+            
+            if (attempts) {
+                loginAttempts = parseInt(attempts);
+            }
+            
+            if (lockUntil) {
+                const lockTime = parseInt(lockUntil);
+                if (Date.now() < lockTime) {
+                    isLocked = true;
+                    const remaining = Math.ceil((lockTime - Date.now()) / (1000 * 60));
+                    showAlert('warning', 
+                        currentLang === 'ar' ? 'النظام مقفل' : 'System Locked',
+                        currentLang === 'ar' ? `متبقي ${remaining} دقيقة` : `${remaining} minutes remaining`
+                    );
+                } else {
+                    resetLoginAttempts();
+                }
+            }
+        }
+
+        function loadSavedData() {
+            const rememberedId = localStorage.getItem('employee_remember');
+            if (rememberedId) {
+                document.getElementById('loginEmployeeId').value = rememberedId;
+                document.getElementById('rememberMe').checked = true;
+            }
+        }
+
+        // UI Helper Functions
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            icon.className = isPassword ? 'fas fa-eye-slash input-icon' : 'fas fa-eye input-icon';
+        }
+
+        function showAlert(type, title, message) {
+            const container = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            
+            const icons = {
+                success: 'check-circle',
+                error: 'exclamation-triangle',
+                warning: 'exclamation-circle',
+                info: 'info-circle'
+            };
+            
+            alert.innerHTML = `
+                <i class="fas fa-${icons[type]}"></i>
+                <div>
+                    <strong>${title}</strong>
+                    <div style="font-size: 14px; margin-top: 4px;">${message}</div>
+                </div>
+            `;
+            
+            container.innerHTML = '';
+            container.appendChild(alert);
+            
+            setTimeout(() => {
+                if (container.contains(alert)) {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(() => container.removeChild(alert), 300);
+                }
+            }, 5000);
+        }
+
+        function clearAlerts() {
+            document.getElementById('alertContainer').innerHTML = '';
+        }
+
+        function setLoading(btnId, loading) {
+            const btn = document.getElementById(btnId);
+            const span = btn.querySelector('span');
+            const loader = btn.querySelector('.loading');
+            
+            btn.disabled = loading;
+            if (loading) {
+                span.style.opacity = '0.5';
+                loader.classList.remove('hidden');
+            } else {
+                span.style.opacity = '1';
+                loader.classList.add('hidden');
+            }
+        }
+
+        function showProgress(percent) {
+            const progress = document.getElementById('progress');
+            const bar = document.getElementById('progressBar');
+            progress.style.display = 'block';
+            bar.style.width = percent + '%';
+        }
+
+        function hideProgress() {
+            setTimeout(() => {
+                document.getElementById('progress').style.display = 'none';
+                document.getElementById('progressBar').style.width = '0%';
+            }, 500);
+        }
+
+        function updateTimestamp() {
+            const now = new Date();
+            const utc = now.toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+            document.getElementById('timestamp').textContent = utc;
+        }
+
+        // Auth State Observer
+        auth.onAuthStateChanged(async (user) => {
+            if (user && user.emailVerified) {
+                try {
+                    const employeesSnapshot = await db.collection('employees').where('uid', '==', user.uid).get();
+                    if (!employeesSnapshot.empty) {
+                        const employeeData = employeesSnapshot.docs[0].data();
+                        if (employeeData.status === 'approved') {
+                            // Redirect to dashboard
+                            const redirects = {
+                                'admin': '/admin-dashboard.html',
+                                'hr_manager': '/hr-dashboard.html',
+                                'manager': '/manager-dashboard.html',
+                                'employee': '/employee-dashboard.html'
+                            };
+                            window.location.href = redirects[employeeData.role] || '/employee-dashboard.html';
+                        }
+                    }
+                } catch (error) {
+                    console.error('Auth state error:', error);
+                }
+            }
+        });
+
+        // Global event handlers
+        window.setLanguage = setLanguage;
+        window.toggleTheme = toggleTheme;
+        window.showTab = showTab;
+        window.togglePassword = togglePassword;
+
+        console.log('✅ Employee Auth System Loaded Successfully');
+        console.log('🔐 Security Features: Account lockout, email verification, admin approval');
+        console.log('🌐 Multi-language: Arabic/English with auto-detection');
+        console.log('🎨 Theme: Dark/Light with system preference detection');
+        console.log('📱 Responsive: Mobile-first design');
+        console.log('♿ Accessible: Keyboard navigation, focus management');
+    </script>
+</body>
+</html>

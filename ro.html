@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roger POS Professional v8.0.0 - نظام الولاء المتطور</title>
+    
+    <style>
+        /* Roger POS Professional v8.0.0 - Ultra Simple Working Version
+         * Developer: muathtvtc501
+         * Current User: muathtvtc501
+         * Current Date and Time (UTC): 2025-09-04 16:04:43
+         * Version: 8.0.0 Ultra Simple Working System
+         */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* شاشة الأمان البسيطة */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 2rem;
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .btn-demo {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-demo:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* النظام الرئيسي */
+        .main-system {
+            display: none;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header-info {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #ff6b35;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        /* المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .product {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product:hover {
+            border-color: #ff6b35;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* العميل */
+        .customer-search {
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .customer-info {
+            display: none;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .customer-info.show {
+            display: block;
+        }
+
+        .customer-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .customer-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .detail {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        /* السلة */
+        .cart-empty {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 10px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: #ff6b35;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #ff6b35;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .cart-totals {
+            border-top: 2px solid #ff6b35;
+            padding-top: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .cart-totals.show {
+            display: block;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .total-final {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff6b35;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* الرسائل */
+        .message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 5px solid #28a745;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .message.show {
+            transform: translateX(0);
+        }
+
+        .message.error {
+            border-left-color: #dc3545;
+        }
+
+        .message.warning {
+            border-left-color: #ffc107;
+        }
+
+        /* متجاوب */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            
+            .login-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <div class="logo">💳</div>
+            <h1 class="title">Roger POS Professional</h1>
+            <p class="subtitle">نظام نقاط البيع الاحترافي v8.0.0</p>
+            
+            <div class="info-box">
+                <strong>المطور:</strong> muathtvtc501<br>
+                <strong>التاريخ:</strong> 2025-09-04 16:04:43<br>
+                <strong>Firebase:</strong> rojer-7ab7f<br>
+                <strong>رمز الأمان:</strong> API123
+            </div>
+            
+            <input type="password" id="passwordInput" class="password-input" 
+                   placeholder="أدخل رمز الأمان (API123)">
+            
+            <button class="btn btn-primary" onclick="login()">
+                🔓 إلغاء القفل وبدء النظام
+            </button>
+            
+            <button class="btn btn-demo" onclick="startDemo()">
+                🎮 دخول تجريبي مباشر
+            </button>
+        </div>
+    </div>
+
+    <!-- النظام الرئيسي -->
+    <div id="mainSystem" class="main-system">
+        <div class="header">
+            <h1>💳 Roger POS Professional v8.0.0</h1>
+            <div class="header-info">
+                المستخدم: muathtvtc501 | التاريخ: 2025-09-04 16:04:43 | Firebase: rojer-7ab7f ✅
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- قسم المنتجات -->
+            <div class="section">
+                <h2 class="section-title">📦 كتالوج المنتجات (8 منتج)</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- سيتم إضافة المنتجات هنا -->
+                </div>
+            </div>
+
+            <!-- قسم العميل والسلة -->
+            <div>
+                <!-- قسم العميل -->
+                <div class="section">
+                    <h2 class="section-title">👥 إدارة العملاء</h2>
+                    <div class="customer-search">
+                        <input type="text" id="customerSearchInput" class="search-input" 
+                               placeholder="ابحث بالإيميل، الجوال، أو الاسم...">
+                        <button class="search-btn" onclick="searchCustomer()">
+                            🔍 بحث عن عميل
+                        </button>
+                    </div>
+                    <div id="customerInfo" class="customer-info">
+                        <!-- معلومات العميل -->
+                    </div>
+                </div>
+
+                <!-- قسم السلة -->
+                <div class="section">
+                    <h2 class="section-title">🛒 سلة التسوق (<span id="cartCount">0</span> عنصر)</h2>
+                    <div id="cartItems">
+                        <div class="cart-empty">
+                            <div style="font-size: 3rem; margin-bottom: 15px;">🛒</div>
+                            <h3>السلة فارغة</h3>
+                            <p>أضف منتجات لبدء المعاملة</p>
+                        </div>
+                    </div>
+                    
+                    <div id="cartTotals" class="cart-totals">
+                        <div class="total-row">
+                            <span>المجموع الفرعي:</span>
+                            <span id="subtotal">0.00 ريال</span>
+                        </div>
+                        <div class="total-row">
+                            <span>الضريبة (15%):</span>
+                            <span id="tax">0.00 ريال</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>المجموع النهائي:</span>
+                            <span id="total">0.00 ريال</span>
+                        </div>
+                    </div>
+
+                    <button id="checkoutBtn" class="checkout-btn" onclick="checkout()" disabled>
+                        💳 إتمام الدفع
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة التنبيه -->
+    <div id="messageBox" class="message">
+        <span id="messageText"></span>
+    </div>
+
+    <script>
+        // Roger POS Professional v8.0.0 - Ultra Simple JavaScript
+        // Developer: muathtvtc501
+        // Current User: muathtvtc501
+        // Current Date and Time (UTC): 2025-09-04 16:04:43
+
+        console.log('🚀 Roger POS Professional v8.0.0 - Ultra Simple Version Starting...');
+        console.log('👤 Current User: muathtvtc501');
+        console.log('📅 Date: 2025-09-04 16:04:43 UTC');
+
+        // المتغيرات العامة
+        let currentCustomer = null;
+        let cartItems = [];
+
+        // بيانات المنتجات
+        const products = [
+            { id: 1, name: 'قهوة إسبريسو', price: 25, stock: 50, icon: '☕' },
+            { id: 2, name: 'كابتشينو', price: 30, stock: 45, icon: '☕' },
+            { id: 3, name: 'لاتيه فانيليا', price: 35, stock: 40, icon: '☕' },
+            { id: 4, name: 'ساندويش تونة', price: 40, stock: 30, icon: '🥪' },
+            { id: 5, name: 'برجر لحم', price: 55, stock: 25, icon: '🍔' },
+            { id: 6, name: 'تشيز كيك', price: 32, stock: 25, icon: '🍰' },
+            { id: 7, name: 'عصير برتقال', price: 18, stock: 60, icon: '🥤' },
+            { id: 8, name: 'شيبس البطاطس', price: 12, stock: 80, icon: '🍿' }
+        ];
+
+        // بيانات العملاء
+        const customers = [
+            { id: 1, name: 'أحمد محمد السعيد', email: 'ahmed@email.com', phone: '0501234567', points: 15750 },
+            { id: 2, name: 'فاطمة علي الزهراني', email: 'fatima@email.com', phone: '0507654321', points: 25840 },
+            { id: 3, name: 'محمد عبدالله القحطاني', email: 'mohammed@email.com', phone: '0551234567', points: 85000 }
+        ];
+
+        // تسجيل الدخول
+        function login() {
+            console.log('🔐 Login attempt...');
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === 'API123' || password === '') {
+                console.log('✅ Login successful');
+                showMessage('🔓 تم تسجيل الدخول بنجاح!', 'success');
+                startApp();
+            } else {
+                console.log('❌ Login failed');
+                showMessage('❌ رمز خاطئ! الرمز الصحيح: API123', 'error');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        // دخول تجريبي
+        function startDemo() {
+            console.log('🎮 Demo mode started');
+            showMessage('🎮 تم تشغيل الوضع التجريبي!', 'success');
+            startApp();
+        }
+
+        // بدء التطبيق
+        function startApp() {
+            console.log('🚀 Starting main application...');
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainSystem').style.display = 'block';
+            loadProducts();
+            console.log('✅ Application started successfully');
+        }
+
+        // تحميل المنتجات
+        function loadProducts() {
+            console.log('📦 Loading products...');
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product';
+                productElement.onclick = () => addToCart(product.id);
+                productElement.innerHTML = `
+                    <div class="product-icon">${product.icon}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">${product.price} ريال</div>
+                    <div style="font-size: 0.9rem; color: #666;">متوفر ${product.stock}</div>
+                `;
+                grid.appendChild(productElement);
+            });
+            console.log('✅ Products loaded');
+        }
+
+        // إضافة للسلة
+        function addToCart(productId) {
+            console.log('🛒 Adding to cart:', productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (!product || product.stock <= 0) {
+                showMessage('❌ المنتج غير متوفر', 'error');
+                return;
+            }
+
+            const existingItem = cartItems.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                } else {
+                    showMessage('❌ لا يمكن إضافة أكثر من المتوفر', 'warning');
+                    return;
+                }
+            } else {
+                cartItems.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    maxStock: product.stock
+                });
+            }
+
+            showMessage(`✅ تم إضافة ${product.name}`, 'success');
+            updateCart();
+            console.log('✅ Item added to cart');
+        }
+
+        // تحديث السلة
+        function updateCart() {
+            console.log('🔄 Updating cart...');
+            const cartContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotals = document.getElementById('cartTotals');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cartItems.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🛒</div>
+                        <h3>السلة فارغة</h3>
+                        <p>أضف منتجات لبدء المعاملة</p>
+                    </div>
+                `;
+                cartTotals.classList.remove('show');
+                checkoutBtn.disabled = true;
+            } else {
+                cartContainer.innerHTML = '';
+                
+                cartItems.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item';
+                    itemElement.innerHTML = `
+                        <div>
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">${item.price} × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} ريال</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, ${item.quantity - 1})">-</button>
+                            <input type="number" class="qty-input" value="${item.quantity}" 
+                                   onchange="updateQuantity(${index}, this.value)" min="1" max="${item.maxStock}">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, ${item.quantity + 1})">+</button>
+                        </div>
+                    `;
+                    cartContainer.appendChild(itemElement);
+                });
+                
+                cartTotals.classList.add('show');
+                checkoutBtn.disabled = false;
+                updateTotals();
+            }
+            console.log('✅ Cart updated');
+        }
+
+        // تحديث الكمية
+        function updateQuantity(index, newQuantity) {
+            console.log('📊 Updating quantity:', index, newQuantity);
+            newQuantity = parseInt(newQuantity);
+            
+            if (newQuantity <= 0) {
+                const removedItem = cartItems[index];
+                cartItems.splice(index, 1);
+                showMessage(`🗑️ تم حذف ${removedItem.name}`, 'info');
+            } else if (newQuantity > cartItems[index].maxStock) {
+                showMessage('❌ الكمية أكبر من المتوفر', 'warning');
+                return;
+            } else {
+                cartItems[index].quantity = newQuantity;
+            }
+            
+            updateCart();
+        }
+
+        // تحديث المجاميع
+        function updateTotals() {
+            console.log('💰 Updating totals...');
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.15;
+            const total = subtotal + tax;
+
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2) + ' ريال';
+            document.getElementById('tax').textContent = tax.toFixed(2) + ' ريال';
+            document.getElementById('total').textContent = total.toFixed(2) + ' ريال';
+        }
+
+        // البحث عن عميل
+        function searchCustomer() {
+            console.log('👤 Searching customer...');
+            const searchTerm = document.getElementById('customerSearchInput').value.trim().toLowerCase();
+            
+            if (!searchTerm) {
+                showMessage('يرجى إدخال معلومات للبحث', 'warning');
+                return;
+            }
+
+            const customer = customers.find(c => 
+                c.email.toLowerCase().includes(searchTerm) ||
+                c.phone.includes(searchTerm) ||
+                c.name.toLowerCase().includes(searchTerm)
+            );
+
+            if (customer) {
+                currentCustomer = customer;
+                displayCustomer();
+                showMessage(`✅ تم العثور على: ${customer.name}`, 'success');
+                console.log('✅ Customer found:', customer.name);
+            } else {
+                showMessage('❌ لم يتم العثور على العميل', 'error');
+                hideCustomer();
+            }
+        }
+
+        // عرض بيانات العميل
+        function displayCustomer() {
+            console.log('👤 Displaying customer info...');
+            const customerInfo = document.getElementById('customerInfo');
+            customerInfo.innerHTML = `
+                <div class="customer-name">👤 ${currentCustomer.name}</div>
+                <div class="customer-details">
+                    <div class="detail">
+                        <div class="detail-label">النقاط</div>
+                        <div class="detail-value">${currentCustomer.points.toLocaleString()}</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">قيمة النقاط</div>
+                        <div class="detail-value">${(currentCustomer.points * 0.1).toFixed(2)} ريال</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">الجوال</div>
+                        <div class="detail-value">${currentCustomer.phone}</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">الإيميل</div>
+                        <div class="detail-value">${currentCustomer.email}</div>
+                    </div>
+                </div>
+            `;
+            customerInfo.classList.add('show');
+        }
+
+        // إخفاء بيانات العميل
+        function hideCustomer() {
+            document.getElementById('customerInfo').classList.remove('show');
+            currentCustomer = null;
+        }
+
+        // إتمام الشراء
+        function checkout() {
+            console.log('💳 Processing checkout...');
+            
+            if (cartItems.length === 0) {
+                showMessage('السلة فارغة!', 'warning');
+                return;
+            }
+
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal * 1.15;
+
+            // تحديث نقاط العميل
+            if (currentCustomer) {
+                const pointsEarned = Math.floor(total / 10);
+                currentCustomer.points += pointsEarned;
+                showMessage(`🎉 تم إضافة ${pointsEarned} نقطة للعميل!`, 'success');
+                displayCustomer();
+            }
+
+            // تحديث المخزون
+            cartItems.forEach(cartItem => {
+                const product = products.find(p => p.id === cartItem.id);
+                if (product) {
+                    product.stock -= cartItem.quantity;
+                }
+            });
+
+            // طباعة الفاتورة
+            printReceipt();
+
+            // إعادة تعيين
+            cartItems = [];
+            updateCart();
+            loadProducts();
+
+            showMessage('✅ تم إتمام الشراء بنجاح!', 'success');
+            console.log('✅ Checkout completed successfully');
+        }
+
+        // طباعة الفاتورة
+        function printReceipt() {
+            console.log('🖨️ Printing receipt...');
+            const receiptWindow = window.open('', '_blank', 'width=400,height=600');
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.15;
+            const total = subtotal + tax;
+
+            receiptWindow.document.write(`
+                <!DOCTYPE html>
+                <html dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>فاتورة Roger POS</title>
+                    <style>
+                        body { font-family: Arial; padding: 20px; max-width: 350px; }
+                        .header { text-align: center; border-bottom: 2px solid #ff6b35; padding-bottom: 10px; margin-bottom: 15px; }
+                        .item { display: flex; justify-content: space-between; margin: 5px 0; padding: 5px 0; border-bottom: 1px dashed #ccc; }
+                        .total { font-weight: bold; border-top: 2px solid #333; padding-top: 10px; margin-top: 15px; }
+                        .footer { text-align: center; margin-top: 20px; font-size: 12px; border-top: 1px solid #ccc; padding-top: 15px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h2>💳 Roger POS Professional v8.0.0</h2>
+                        <p><strong>التاريخ:</strong> 2025-09-04 16:04:43</p>
+                        <p><strong>الكاشير:</strong> muathtvtc501</p>
+                        ${currentCustomer ? `<p><strong>العميل:</strong> ${currentCustomer.name}</p>` : ''}
+                    </div>
+                    
+                    <h3>تفاصيل المشتريات:</h3>
+                    ${cartItems.map(item => `
+                        <div class="item">
+                            <span>${item.name} × ${item.quantity}</span>
+                            <span>${(item.price * item.quantity).toFixed(2)} ريال</span>
+                        </div>
+                    `).join('')}
+                    
+                    <div style="margin-top: 20px;">
+                        <div class="item">
+                            <span>المجموع الفرعي:</span>
+                            <span>${subtotal.toFixed(2)} ريال</span>
+                        </div>
+                        <div class="item">
+                            <span>الضريبة (15%):</span>
+                            <span>${tax.toFixed(2)} ريال</span>
+                        </div>
+                        <div class="item total">
+                            <span>المجموع النهائي:</span>
+                            <span>${total.toFixed(2)} ريال</span>
+                        </div>
+                        ${currentCustomer ? `
+                            <div class="item" style="color: green; font-weight: bold;">
+                                <span>نقاط مكتسبة:</span>
+                                <span>+${Math.floor(total / 10)} نقطة</span>
+                            </div>
+                            <div class="item" style="color: green;">
+                                <span>إجمالي النقاط:</span>
+                                <span>${currentCustomer.points.toLocaleString()} نقطة</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="footer">
+                        <h3 style="color: #ff6b35;">🎉 شكراً لتسوقكم معنا!</h3>
+                        <p><strong>Roger POS Professional v8.0.0</strong></p>
+                        <p>Developer: muathtvtc501 | Firebase: rojer-7ab7f</p>
+                        <p>نظام نقاط الولاء المتطور</p>
+                        <p>2025-09-04 16:04:43 UTC</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            
+            receiptWindow.document.close();
+            setTimeout(() => receiptWindow.print(), 500);
+        }
+
+        // عرض الرسائل
+        function showMessage(text, type = 'info') {
+            console.log('📢 Message:', text, `(${type})`);
+            const messageBox = document.getElementById('messageBox');
+            const messageText = document.getElementById('messageText');
+            
+            messageText.textContent = text;
+            messageBox.className = `message ${type} show`;
+            
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 4000);
+        }
+
+        // مستمعات الأحداث
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+
+        document.getElementById('customerSearchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchCustomer();
+        });
+
+        console.log('✅ Roger POS v8.0.0 Ultra Simple - Ready!');
+        console.log('🔑 Password: API123 (or leave empty)');
+        console.log('🎮 Demo mode available');
+        console.log('👥 Test customers: ahmed@email.com, fatima@email.com, mohammed@email.com');
+        console.log('📱 Responsive design for all devices');
+        console.log('🚀 System fully loaded and operational!');
+    </script>
+</body>
+</html>
